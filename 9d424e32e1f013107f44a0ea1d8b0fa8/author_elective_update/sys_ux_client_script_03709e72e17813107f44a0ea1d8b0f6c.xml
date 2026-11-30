@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Outage Workspace default">ae70d6b2e17813107f44a0ea1d8b0f0b</macroponent>
+        <name>outage_tabs/now_default/selectedTab</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+@context.props.selectedTab]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-30 16:44:12</sys_created_on>
+        <sys_id>03709e72e17813107f44a0ea1d8b0f6c</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>outage_tabs/now_default/selectedTab</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_ux_client_script_03709e72e17813107f44a0ea1d8b0f6c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-30 16:50:46</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</application>
+        <file_path/>
+        <instance_id>2905706197b0175007d2fd81c153afa7</instance_id>
+        <instance_name>sya-nov-3729-0025</instance_name>
+        <name>sys_ux_client_script_03709e72e17813107f44a0ea1d8b0f6c</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="Outage Workspace default"&gt;ae70d6b2e17813107f44a0ea1d8b0f0b&lt;/macroponent&gt;&lt;name&gt;outage_tabs/now_default/selectedTab&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+@context.props.selectedTab]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-11-30 16:44:12&lt;/sys_created_on&gt;&lt;sys_id&gt;03709e72e17813107f44a0ea1d8b0f6c&lt;/sys_id&gt;&lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;&lt;sys_name&gt;outage_tabs/now_default/selectedTab&lt;/sys_name&gt;&lt;sys_package display_value="OutageIQ" source="x_snc_outageiq"&gt;9d424e32e1f013107f44a0ea1d8b0fa8&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="OutageIQ"&gt;9d424e32e1f013107f44a0ea1d8b0fa8&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_03709e72e17813107f44a0ea1d8b0f6c&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-11-30 16:50:46&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;transform&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1940336564</payload_hash>
+        <record_name>outage_tabs/now_default/selectedTab</record_name>
+        <reverted_from/>
+        <source>50d78e36e17413107f44a0ea1d8b0f30</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-30 16:50:46</sys_created_on>
+        <sys_id>558f96f6e1fc13107f44a0ea1d8b0f7f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a22d5db9a80000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-30 16:50:46</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>598f96f652fc131064b8a60692a2377e</update_guid>
+        <update_guid_history>598f96f652fc131064b8a60692a2377e:-1940336564,6b3f9a7687fc1310894d9b79d7a2f1b3:-620466573,4b0f56360bfc1310087b83bd79c49229:1071181426,cd0e567e75bc1310e41c27841f5d42f5:-620466573</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-30 16:58:11</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>038934fea9e341438020ccb1ca723499</sys_id>
+        <sys_metadata>03709e72e17813107f44a0ea1d8b0f6c</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>outage_tabs/now_default/selectedTab</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_scope_delete display_value="">73fdcdfc114a475a9da69c2b361d4c59</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_03709e72e17813107f44a0ea1d8b0f6c</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_03709e72e17813107f44a0ea1d8b0f6c">558f96f6e1fc13107f44a0ea1d8b0f7f</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-30 16:58:11</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
