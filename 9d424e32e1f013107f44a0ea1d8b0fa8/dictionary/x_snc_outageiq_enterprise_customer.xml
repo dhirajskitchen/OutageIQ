@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="1cba7af6e1f053107f44a0ea1d8b0f6e" label="Enterprise Customer" max_length="40" name="x_snc_outageiq_enterprise_customer" type="collection">
+        <element default="0" label="Monthly Recurring Charge" max_length="20" name="monthly_recurring_charge" type="decimal"/>
+        <element display="true" label="Active" max_length="40" name="active" type="boolean"/>
+        <element choice="1" label="Tier" max_length="40" name="tier" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Silver" sequence="300" value="silver"/>
+                <element inactive_on_update="false" label="Platinum" sequence="100" value="platinum"/>
+                <element inactive_on_update="false" label="Gold" sequence="200" value="gold"/>
+            </choice>
+        </element>
+        <element label="Customer Code" max_length="40" name="customer_code" type="string"/>
+        <element label="Region" max_length="100" name="region" type="string"/>
+        <element label="Name" max_length="100" name="name" type="string"/>
+    </element>
+</database>

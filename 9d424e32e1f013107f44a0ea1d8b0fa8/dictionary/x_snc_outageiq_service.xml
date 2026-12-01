@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="d3bbf27ae1f053107f44a0ea1d8b0f2a" label="Service" max_length="40" name="x_snc_outageiq_service" type="collection">
+        <element label="Customer" max_length="32" name="customer" reference="x_snc_outageiq_enterprise_customer" type="reference"/>
+        <element choice="1" label="Criticality" max_length="40" name="criticality" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Medium" sequence="300" value="medium"/>
+                <element inactive_on_update="false" label="Low" sequence="400" value="low"/>
+                <element inactive_on_update="false" label="High" sequence="200" value="high"/>
+                <element inactive_on_update="false" label="Critical" sequence="100" value="critical"/>
+            </choice>
+        </element>
+        <element label="Service Code" max_length="40" name="service_code" type="string"/>
+        <element choice="1" label="Service Type" max_length="40" name="service_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Mobile Network" sequence="200" value="mobile_network"/>
+                <element inactive_on_update="false" label="Critical Service" sequence="300" value="critical_service"/>
+                <element inactive_on_update="false" label="Enterprise Connectivity" sequence="100" value="enterprise_connectivity"/>
+            </choice>
+        </element>
+        <element label="Site" max_length="32" name="site" reference="x_snc_outageiq_site" type="reference"/>
+        <element choice="1" default="operational" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Operational" sequence="100" value="operational"/>
+                <element inactive_on_update="false" label="Down" sequence="300" value="down"/>
+                <element inactive_on_update="false" label="Degraded" sequence="200" value="degraded"/>
+            </choice>
+        </element>
+        <element label="Name" max_length="100" name="name" type="string"/>
+        <index name="index">
+            <element name="site"/>
+        </index>
+        <index name="index2">
+            <element name="customer"/>
+        </index>
+    </element>
+</database>

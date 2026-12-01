@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="25bef672e13453107f44a0ea1d8b0f24" label="Outage" max_length="40" name="x_snc_outageiq_outage" type="collection">
+        <element label="Root Element" max_length="32" name="root_element" reference="x_snc_outageiq_network_element" type="reference"/>
+        <element label="ETR Lower" max_length="40" name="etr_lower" type="glide_date_time"/>
+        <element choice="1" label="Priority" max_length="40" name="priority" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="P2 - High" sequence="200" value="2"/>
+                <element inactive_on_update="false" label="P3 - Moderate" sequence="300" value="3"/>
+                <element inactive_on_update="false" label="P1 - Critical" sequence="100" value="1"/>
+            </choice>
+        </element>
+        <element choice="1" default="detected" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Approved" sequence="400" value="approved"/>
+                <element inactive_on_update="false" label="Detected" sequence="100" value="detected"/>
+                <element inactive_on_update="false" label="Investigating" sequence="200" value="investigating"/>
+                <element inactive_on_update="false" label="Rejected" sequence="500" value="rejected"/>
+                <element inactive_on_update="false" label="Resolved" sequence="800" value="resolved"/>
+                <element inactive_on_update="false" label="Recovery In Progress" sequence="600" value="recovery_in_progress"/>
+                <element inactive_on_update="false" label="Pending Verification" sequence="700" value="pending_verification"/>
+                <element inactive_on_update="false" label="Pending Approval" sequence="300" value="pending_approval"/>
+            </choice>
+        </element>
+        <element label="Selected Option" max_length="32" name="selected_option" reference="x_snc_outageiq_recovery_option" type="reference"/>
+        <element label="Service Test Passed" max_length="40" name="service_test_passed" type="boolean"/>
+        <element label="Outage Number" max_length="40" name="outage_number" type="string"/>
+        <element label="ETR Upper" max_length="40" name="etr_upper" type="glide_date_time"/>
+        <element label="Start Time" max_length="40" name="start_time" type="glide_date_time"/>
+        <element label="Cause" max_length="225" name="cause" type="string"/>
+        <element label="Alarms Cleared" max_length="40" name="alarms_cleared" type="boolean"/>
+        <element label="Actual Restore Time" max_length="40" name="actual_restore_time" type="glide_date_time"/>
+        <element label="Verified By" max_length="32" name="verified_by" reference="sys_user" type="reference"/>
+        <element label="Priority Reasons" max_length="4000" name="priority_reasons" type="string"/>
+        <element label="ETR Point" max_length="40" name="etr_point" type="glide_date_time"/>
+        <element label="Native Incident" max_length="32" name="native_incident" reference="incident" type="reference"/>
+        <element label="Verified At" max_length="40" name="verified_at" type="glide_date_time"/>
+        <element label="Confidence" max_length="20" name="confidence" type="decimal"/>
+        <index name="index">
+            <element name="native_incident"/>
+        </index>
+        <index name="index2">
+            <element name="verified_by"/>
+        </index>
+        <index name="index3">
+            <element name="root_element"/>
+        </index>
+        <index name="index4">
+            <element name="selected_option"/>
+        </index>
+    </element>
+</database>
