@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="953e3632e13453107f44a0ea1d8b0fad" label="SLA Contract" max_length="40" name="x_snc_outageiq_sla_contract" type="collection">
+        <element label="Credit Rate Percent" max_length="20" name="credit_rate_percent" type="decimal"/>
+        <element label="Effective To" max_length="40" name="effective_to" type="glide_date"/>
+        <element label="Credit Cap Percent" max_length="20" name="credit_cap_percent" type="decimal"/>
+        <element label="Customer" max_length="32" name="customer" reference="x_snc_outageiq_enterprise_customer" type="reference"/>
+        <element label="Target Hours" max_length="20" name="target_hours" type="decimal"/>
+        <element label="Effective From" max_length="40" name="effective_from" type="glide_date"/>
+        <index name="index">
+            <element name="customer"/>
+        </index>
+    </element>
+</database>

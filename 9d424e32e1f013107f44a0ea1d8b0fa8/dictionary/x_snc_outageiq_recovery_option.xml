@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="54364f32e17453107f44a0ea1d8b0f4e" label="Recovery Option" max_length="40" name="x_snc_outageiq_recovery_option" type="collection">
+        <element label="ETR Upper" max_length="40" name="etr_upper" type="glide_date_time"/>
+        <element label="Outage" max_length="32" name="outage" reference="x_snc_outageiq_outage" type="reference"/>
+        <element label="Business Score" max_length="20" name="business_score" type="decimal"/>
+        <element choice="1" label="Option Type" max_length="40" name="option_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Reroute" sequence="200" value="reroute"/>
+                <element inactive_on_update="false" label="Dispatch" sequence="100" value="dispatch"/>
+            </choice>
+        </element>
+        <element label="Speed Score" max_length="20" name="speed_score" type="decimal"/>
+        <element label="Total Score" max_length="20" name="total_score" type="decimal"/>
+        <element label="Infeasible Reason" max_length="1000" name="infeasible_reason" type="string"/>
+        <element label="Confidence Score" max_length="20" name="confidence_score" type="decimal"/>
+        <element label="Evidence" max_length="4000" name="evidence" type="string"/>
+        <element choice="1" label="Recommendation State" max_length="40" name="recommendation_state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Recommended" sequence="300" value="recommended"/>
+                <element inactive_on_update="false" label="Not Evaluated" sequence="100" value="not_evaluated"/>
+                <element inactive_on_update="false" label="Not Recommended" sequence="400" value="not_recommended"/>
+                <element inactive_on_update="false" label="Infeasible" sequence="500" value="infeasible"/>
+                <element inactive_on_update="false" label="Insufficient Evidence" sequence="600" value="insufficient_evidence"/>
+                <element inactive_on_update="false" label="Evaluated" sequence="200" value="evaluated"/>
+            </choice>
+        </element>
+        <element label="Feasible" max_length="40" name="feasible" type="boolean"/>
+        <element label="Restoration Score" max_length="20" name="restoration_score" type="decimal"/>
+        <element label="Option Code" max_length="40" name="option_code" type="string"/>
+        <element label="ETR Lower" max_length="40" name="etr_lower" type="glide_date_time"/>
+        <index name="index">
+            <element name="outage"/>
+        </index>
+    </element>
+</database>

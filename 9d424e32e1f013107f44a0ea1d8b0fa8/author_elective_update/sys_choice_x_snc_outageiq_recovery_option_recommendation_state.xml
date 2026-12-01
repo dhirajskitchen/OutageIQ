@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="recommendation_state" table="x_snc_outageiq_recovery_option" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>recommendation_state</element>
+            <name>x_snc_outageiq_recovery_option</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-30 19:44:57</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>recommendation_state</sys_name>
+            <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+            <sys_update_name>sys_choice_x_snc_outageiq_recovery_option_recommendation_state</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-30 19:44:57</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>recommendation_state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Not Evaluated</label>
+            <language>en</language>
+            <name>x_snc_outageiq_recovery_option</name>
+            <sequence>100</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-30 19:44:57</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-30 19:45:06</sys_updated_on>
+            <value>not_evaluated</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>recommendation_state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Evaluated</label>
+            <language>en</language>
+            <name>x_snc_outageiq_recovery_option</name>
+            <sequence>200</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-30 19:45:13</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-30 19:45:23</sys_updated_on>
+            <value>evaluated</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>recommendation_state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Recommended</label>
+            <language>en</language>
+            <name>x_snc_outageiq_recovery_option</name>
+            <sequence>300</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-30 19:45:28</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-30 19:45:35</sys_updated_on>
+            <value>recommended</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>recommendation_state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Not Recommended</label>
+            <language>en</language>
+            <name>x_snc_outageiq_recovery_option</name>
+            <sequence>400</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-30 19:45:41</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-30 19:45:49</sys_updated_on>
+            <value>not_recommended</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>recommendation_state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Infeasible</label>
+            <language>en</language>
+            <name>x_snc_outageiq_recovery_option</name>
+            <sequence>500</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-30 19:45:53</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-30 19:46:03</sys_updated_on>
+            <value>infeasible</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>recommendation_state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Insufficient Evidence</label>
+            <language>en</language>
+            <name>x_snc_outageiq_recovery_option</name>
+            <sequence>600</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-30 19:46:07</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-30 19:46:17</sys_updated_on>
+            <value>insufficient_evidence</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

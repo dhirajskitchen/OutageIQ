@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Outage Workspace default">ae70d6b2e17813107f44a0ea1d8b0f0b</macroponent>
+        <name>stepper_1/now_default/items</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function evaluateProperty({ api }) {
+  // read a field from the Look Up Record items list
+  const dr = api.data.outage_record || {};
+  const items = (dr.result && dr.result.items) || dr.items || (dr.output && dr.output.items) || [];
+  const f = items.find(i => i.label === 'status');
+  const status = f ? f.id : '';
+
+  const STAGES = [
+    { id: 'detected',             label: 'Detected' },
+    { id: 'investigating',        label: 'Investigating' },
+    { id: 'pending_approval',     label: 'Pending approval' },
+    { id: 'approved',             label: 'Approved' },
+    { id: 'recovery_in_progress', label: 'In recovery' },
+    { id: 'pending_verification', label: 'Pending verification' },
+    { id: 'resolved',             label: 'Resolved' }
+  ];
+
+  const rejected = status === 'rejected';
+  const current = STAGES.findIndex(s => s.id === (rejected ? 'approved' : status));
+
+  return STAGES.map((s, i) => {
+    let progress = 'pending';
+    if (current !== -1) {
+      if (i < current) progress = 'complete';
+      else if (i === current) {
+        progress = rejected ? 'error' : (s.id === 'resolved' ? 'complete' : 'current');
+      }
+    }
+    return {
+      id: s.id,
+      label: (i === 0 ? s.label + ' [' + status + ']' : s.label),
+      progress: progress
+    };
+  });
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 05:55:17</sys_created_on>
+        <sys_id>990e09cb983013107f4421e509498165</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>stepper_1/now_default/items</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_ux_client_script_990e09cb983013107f4421e509498165</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 06:06:41</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</application>
+        <file_path/>
+        <instance_id>2905706197b0175007d2fd81c153afa7</instance_id>
+        <instance_name>sya-nov-3729-0025</instance_name>
+        <name>sys_ux_client_script_990e09cb983013107f4421e509498165</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="Outage Workspace default"&gt;ae70d6b2e17813107f44a0ea1d8b0f0b&lt;/macroponent&gt;&lt;name&gt;stepper_1/now_default/items&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[function evaluateProperty({ api }) {
+  // read a field from the Look Up Record items list
+  const dr = api.data.outage_record || {};
+  const items = (dr.result &amp;&amp; dr.result.items) || dr.items || (dr.output &amp;&amp; dr.output.items) || [];
+  const f = items.find(i =&gt; i.label === 'status');
+  const status = f ? f.id : '';
+
+  const STAGES = [
+    { id: 'detected',             label: 'Detected' },
+    { id: 'investigating',        label: 'Investigating' },
+    { id: 'pending_approval',     label: 'Pending approval' },
+    { id: 'approved',             label: 'Approved' },
+    { id: 'recovery_in_progress', label: 'In recovery' },
+    { id: 'pending_verification', label: 'Pending verification' },
+    { id: 'resolved',             label: 'Resolved' }
+  ];
+
+  const rejected = status === 'rejected';
+  const current = STAGES.findIndex(s =&gt; s.id === (rejected ? 'approved' : status));
+
+  return STAGES.map((s, i) =&gt; {
+    let progress = 'pending';
+    if (current !== -1) {
+      if (i &lt; current) progress = 'complete';
+      else if (i === current) {
+        progress = rejected ? 'error' : (s.id === 'resolved' ? 'complete' : 'current');
+      }
+    }
+    return {
+      id: s.id,
+      label: (i === 0 ? s.label + ' [' + status + ']' : s.label),
+      progress: progress
+    };
+  });
+}]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-01 05:55:17&lt;/sys_created_on&gt;&lt;sys_id&gt;990e09cb983013107f4421e509498165&lt;/sys_id&gt;&lt;sys_mod_count&gt;2&lt;/sys_mod_count&gt;&lt;sys_name&gt;stepper_1/now_default/items&lt;/sys_name&gt;&lt;sys_package display_value="OutageIQ" source="x_snc_outageiq"&gt;9d424e32e1f013107f44a0ea1d8b0fa8&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="OutageIQ"&gt;9d424e32e1f013107f44a0ea1d8b0fa8&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_990e09cb983013107f4421e509498165&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-01 06:06:41&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;transform&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>323058684</payload_hash>
+        <record_name>stepper_1/now_default/items</record_name>
+        <reverted_from/>
+        <source>50d78e36e17413107f44a0ea1d8b0f30</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 06:06:41</sys_created_on>
+        <sys_id>7ba5ddcb98b013107f4421e5094981bc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2303665e10000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 06:06:41</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>7ba5ddcbe4b01310b86b88609f2018bb</update_guid>
+        <update_guid_history>7ba5ddcbe4b01310b86b88609f2018bb:323058684,8cd4990b7db01310d3fd290b13f3a9d0:-312241066,81139d43b6b01310c460f911fc7c12c1:-1732590727</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 06:08:39</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>42c074f77f734cde8073aca543b828e1</sys_id>
+        <sys_metadata>990e09cb983013107f4421e509498165</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>stepper_1/now_default/items</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_scope_delete display_value="">73fdcdfc114a475a9da69c2b361d4c59</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_990e09cb983013107f4421e509498165</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_990e09cb983013107f4421e509498165">7ba5ddcb98b013107f4421e5094981bc</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 06:08:39</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

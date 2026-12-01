@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="4f5e6e7ee17053107f44a0ea1d8b0ff8" label="Site" max_length="40" name="x_snc_outageiq_site" type="collection">
+        <element choice="1" label="Site Type" max_length="40" name="site_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Urban" sequence="100" value="urban"/>
+                <element inactive_on_update="false" label="Suburban" sequence="200" value="suburban"/>
+                <element inactive_on_update="false" label="Rural" sequence="300" value="rural"/>
+            </choice>
+        </element>
+        <element choice="1" label="Criticality" max_length="40" name="criticality" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="High" sequence="200" value="high"/>
+                <element inactive_on_update="false" label="Critical" sequence="100" value="critical"/>
+                <element inactive_on_update="false" label="Low" sequence="400" value="low"/>
+                <element inactive_on_update="false" label="Medium" sequence="300" value="medium"/>
+            </choice>
+        </element>
+        <element label="Region" max_length="40" name="region" type="string"/>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Operational" sequence="100" value="operational"/>
+                <element inactive_on_update="false" label="Down" sequence="300" value="down"/>
+                <element inactive_on_update="false" label="Degraded" sequence="200" value="degraded"/>
+            </choice>
+        </element>
+        <element label="Site Code" max_length="40" name="site_code" type="string"/>
+        <element label="Pincode" max_length="40" name="pincode" type="string"/>
+        <element label="Name" max_length="40" name="name" type="string"/>
+    </element>
+</database>
