@@ -32,7 +32,8 @@
         sla_at_risk: false,
         status: disp(r, 'status'),
         created: hhmm(disp(r, 'start_time')),
-        reasons: disp(r, 'priority_reasons')
+        reasons: disp(r, 'priority_reasons'),
+        number: disp(r, 'number'),
       };
     });
 
@@ -49,14 +50,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-01 09:37:24</sys_created_on>
         <sys_id>248af98b987813107f4421e509498144</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>onQueueLoaded</sys_name>
         <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
         <sys_policy/>
         <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
         <sys_update_name>sys_ux_client_script_248af98b987813107f4421e509498144</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-01 09:40:17</sys_updated_on>
+        <sys_updated_on>2026-12-02 08:01:01</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>

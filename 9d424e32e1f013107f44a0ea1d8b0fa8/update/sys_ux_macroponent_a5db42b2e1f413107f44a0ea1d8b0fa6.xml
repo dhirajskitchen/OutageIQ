@@ -7,52 +7,157 @@
         <composition>[
     {
         "definition": {
-            "id": "1f6e0643eca7a637e36bd7833549ec9e",
+            "id": "d356d14b6e293a3020a244b63d278d8f",
             "type": "MACROPONENT"
         },
-        "elementId": "heading_1",
-        "elementLabel": "Heading 1",
+        "elementId": "container_1",
+        "elementLabel": "Container 1",
         "eventMappings": [],
         "isHidden": {
             "type": "JSON_LITERAL",
             "value": null
         },
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "1f6e0643eca7a637e36bd7833549ec9e",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "heading_1",
+                    "elementLabel": "Heading 1",
+                    "eventMappings": [],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "align": {
+                            "type": "JSON_LITERAL",
+                            "value": "start"
+                        },
+                        "hasNoMargin": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "label": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "OutageIQ · NOC Command Centre"
+                            }
+                        },
+                        "level": {
+                            "type": "JSON_LITERAL",
+                            "value": "1"
+                        },
+                        "variant": {
+                            "type": "JSON_LITERAL",
+                            "value": "header-primary"
+                        },
+                        "wontWrap": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        }
+                    },
+                    "slot": null,
+                    "styles": {
+                        "default": {
+                            "align-self": "center"
+                        }
+                    }
+                }
+            ],
+            "layout": {
+                "default": {
+                    "children": null,
+                    "items": [
+                        {
+                            "element_id": "heading_1"
+                        }
+                    ],
+                    "root": null,
+                    "rules": null,
+                    "styles": {
+                        "align-items": "center",
+                        "display": "flex",
+                        "flex-direction": "row",
+                        "justify-content": "space-between"
+                    },
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                    "type": "flex"
+                },
+                "queries": [
+                    {
+                        "layout": {
+                            "items": [],
+                            "styles": {
+                                "height": "auto"
+                            },
+                            "type": "flex"
+                        },
+                        "queryId": "custom_ff_1"
+                    }
+                ],
+                "version": "3.1.0"
+            }
+        },
         "preset": null,
         "propertyValues": {
-            "align": {
+            "ariaRegionHeadingLevel": {
                 "type": "JSON_LITERAL",
-                "value": "start"
+                "value": "1"
             },
-            "hasNoMargin": {
-                "type": "JSON_LITERAL",
-                "value": false
-            },
-            "label": {
+            "ariaRegionName": {
                 "type": "TRANSLATION_LITERAL",
                 "value": {
                     "code": null,
                     "comment": "",
-                    "message": "OutageIQ – NOC Command Centre"
+                    "message": ""
                 }
             },
-            "level": {
+            "ariaRole": {
                 "type": "JSON_LITERAL",
-                "value": "1"
+                "value": ""
             },
-            "variant": {
+            "hideEmptyStateUi": {
                 "type": "JSON_LITERAL",
-                "value": "header-primary"
+                "value": true
             },
-            "wontWrap": {
+            "includeAriaHeading": {
                 "type": "JSON_LITERAL",
                 "value": false
+            },
+            "slotWrapperBehavior": {
+                "type": "JSON_LITERAL",
+                "value": "fullheight"
+            },
+            "type": {
+                "type": "JSON_LITERAL",
+                "value": "section"
             }
         },
         "slot": null,
         "styles": {
             "default": {
-                "align-self": "center"
-            }
+                "border-color": "RGB(var(--now-color--neutral-5))",
+                "border-style": "solid",
+                "border-width": "1px",
+                "padding-bottom": "16px",
+                "padding-left": "8px",
+                "padding-right": "8px",
+                "padding-top": "16px"
+            },
+            "queries": [
+                {
+                    "queryId": "custom_ff_1",
+                    "value": {
+                        "height": "auto"
+                    }
+                }
+            ]
         }
     },
     {
@@ -110,12 +215,14 @@
                                         "value": "h3"
                                     },
                                     "text": {
-                                        "type": "TRANSLATION_LITERAL",
-                                        "value": {
-                                            "code": null,
-                                            "comment": "",
-                                            "message": "Open incidents – PLACEHOLDER"
-                                        }
+                                        "script": {
+                                            "apiVersion": "2.0.0",
+                                            "controllerElementId": null,
+                                            "inlineScript": null,
+                                            "scriptSysId": "f3a2bad7b4b413107f449de23d7c6d0b",
+                                            "target": null
+                                        },
+                                        "type": "CLIENT_TRANSFORM_SCRIPT"
                                     }
                                 },
                                 "slot": null,
@@ -232,12 +339,14 @@
                                         "value": "h3"
                                     },
                                     "text": {
-                                        "type": "TRANSLATION_LITERAL",
-                                        "value": {
-                                            "code": null,
-                                            "comment": "",
-                                            "message": "P1 incidents – PLACEHOLDER"
-                                        }
+                                        "script": {
+                                            "apiVersion": "2.0.0",
+                                            "controllerElementId": null,
+                                            "inlineScript": null,
+                                            "scriptSysId": "37a2bad7b4b413107f449de23d7c6d0b",
+                                            "target": null
+                                        },
+                                        "type": "CLIENT_TRANSFORM_SCRIPT"
                                     }
                                 },
                                 "slot": null,
@@ -603,14 +712,12 @@
                                         "value": "h3"
                                     },
                                     "text": {
-                                        "script": {
-                                            "apiVersion": "2.0.0",
-                                            "controllerElementId": null,
-                                            "inlineScript": null,
-                                            "scriptSysId": "a48af98b987813107f4421e509498144",
-                                            "target": null
-                                        },
-                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "Open Outages"
+                                        }
                                     }
                                 },
                                 "slot": null,
@@ -783,6 +890,400 @@
     },
     {
         "definition": {
+            "id": "d356d14b6e293a3020a244b63d278d8f",
+            "type": "MACROPONENT"
+        },
+        "elementId": "column_names",
+        "elementLabel": "Column Names",
+        "eventMappings": [],
+        "isHidden": {
+            "type": "JSON_LITERAL",
+            "value": null
+        },
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "stylized_text_12",
+                    "elementLabel": "Stylized text 12",
+                    "eventMappings": [],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "configAria": {
+                            "container": {},
+                            "type": "MAP_CONTAINER"
+                        },
+                        "css": {
+                            "type": "JSON_LITERAL",
+                            "value": "* { }"
+                        },
+                        "tag": {
+                            "type": "JSON_LITERAL",
+                            "value": "h4"
+                        },
+                        "text": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Priority"
+                            }
+                        }
+                    },
+                    "slot": null,
+                    "styles": {
+                        "default": {}
+                    }
+                },
+                {
+                    "definition": {
+                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "stylized_text_13",
+                    "elementLabel": "Stylized text 13",
+                    "eventMappings": [],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "configAria": {
+                            "container": {},
+                            "type": "MAP_CONTAINER"
+                        },
+                        "css": {
+                            "type": "JSON_LITERAL",
+                            "value": "* { }"
+                        },
+                        "tag": {
+                            "type": "JSON_LITERAL",
+                            "value": "h4"
+                        },
+                        "text": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Incident"
+                            }
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                },
+                {
+                    "definition": {
+                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "stylized_text_14",
+                    "elementLabel": "Stylized text 14",
+                    "eventMappings": [],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "configAria": {
+                            "container": {},
+                            "type": "MAP_CONTAINER"
+                        },
+                        "css": {
+                            "type": "JSON_LITERAL",
+                            "value": "* { }"
+                        },
+                        "tag": {
+                            "type": "JSON_LITERAL",
+                            "value": "h4"
+                        },
+                        "text": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Outage"
+                            }
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                },
+                {
+                    "definition": {
+                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "stylized_text_15",
+                    "elementLabel": "Stylized text 15",
+                    "eventMappings": [],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "configAria": {
+                            "container": {},
+                            "type": "MAP_CONTAINER"
+                        },
+                        "css": {
+                            "type": "JSON_LITERAL",
+                            "value": "* { }"
+                        },
+                        "tag": {
+                            "type": "JSON_LITERAL",
+                            "value": "h4"
+                        },
+                        "text": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Root element"
+                            }
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                },
+                {
+                    "definition": {
+                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "stylized_text_16",
+                    "elementLabel": "Stylized text 16",
+                    "eventMappings": [],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "configAria": {
+                            "container": {},
+                            "type": "MAP_CONTAINER"
+                        },
+                        "css": {
+                            "type": "JSON_LITERAL",
+                            "value": "* { }"
+                        },
+                        "tag": {
+                            "type": "JSON_LITERAL",
+                            "value": "h4"
+                        },
+                        "text": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Sites / customers"
+                            }
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                },
+                {
+                    "definition": {
+                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "stylized_text_17",
+                    "elementLabel": "Stylized text 17",
+                    "eventMappings": [],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "configAria": {
+                            "container": {},
+                            "type": "MAP_CONTAINER"
+                        },
+                        "css": {
+                            "type": "JSON_LITERAL",
+                            "value": "* { }"
+                        },
+                        "tag": {
+                            "type": "JSON_LITERAL",
+                            "value": "h4"
+                        },
+                        "text": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "SLA state"
+                            }
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                },
+                {
+                    "definition": {
+                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "stylized_text_18",
+                    "elementLabel": "Stylized text 18",
+                    "eventMappings": [],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "configAria": {
+                            "container": {},
+                            "type": "MAP_CONTAINER"
+                        },
+                        "css": {
+                            "type": "JSON_LITERAL",
+                            "value": "* { }"
+                        },
+                        "tag": {
+                            "type": "JSON_LITERAL",
+                            "value": "h4"
+                        },
+                        "text": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Started"
+                            }
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                }
+            ],
+            "layout": {
+                "default": {
+                    "children": null,
+                    "items": [
+                        {
+                            "element_id": "stylized_text_12"
+                        },
+                        {
+                            "element_id": "stylized_text_13"
+                        },
+                        {
+                            "element_id": "stylized_text_14"
+                        },
+                        {
+                            "element_id": "stylized_text_15"
+                        },
+                        {
+                            "element_id": "stylized_text_16"
+                        },
+                        {
+                            "element_id": "stylized_text_17"
+                        },
+                        {
+                            "element_id": "stylized_text_18"
+                        }
+                    ],
+                    "root": null,
+                    "rules": null,
+                    "styles": {
+                        "align-items": "center",
+                        "display": "grid",
+                        "gap": "var(--now-scalable-space--xxs)",
+                        "grid-auto-columns": "1fr",
+                        "grid-auto-rows": "1fr",
+                        "grid-template-columns": "1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr",
+                        "grid-template-rows": "1fr",
+                        "justify-items": "center"
+                    },
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                    "type": "grid"
+                },
+                "queries": [
+                    {
+                        "layout": {
+                            "items": [],
+                            "styles": {
+                                "height": "auto"
+                            },
+                            "type": "flex"
+                        },
+                        "queryId": "custom_ff_1"
+                    }
+                ],
+                "version": "3.1.0"
+            }
+        },
+        "preset": null,
+        "propertyValues": {
+            "ariaRegionHeadingLevel": {
+                "type": "JSON_LITERAL",
+                "value": "1"
+            },
+            "ariaRegionName": {
+                "type": "TRANSLATION_LITERAL",
+                "value": {
+                    "code": null,
+                    "comment": "",
+                    "message": ""
+                }
+            },
+            "ariaRole": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "hideEmptyStateUi": {
+                "type": "JSON_LITERAL",
+                "value": true
+            },
+            "includeAriaHeading": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "slotWrapperBehavior": {
+                "type": "JSON_LITERAL",
+                "value": "fullheight"
+            },
+            "type": {
+                "type": "JSON_LITERAL",
+                "value": "section"
+            }
+        },
+        "slot": null,
+        "styles": {
+            "default": {
+                "align-self": "stretch",
+                "border-color": "RGB(var(--now-color--neutral-5))",
+                "border-style": "solid",
+                "border-width": "var(--now-static-space--xxs)",
+                "padding-bottom": "8px",
+                "padding-top": "8px"
+            },
+            "queries": [
+                {
+                    "queryId": "custom_ff_1",
+                    "value": {
+                        "height": "auto"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "definition": {
             "id": "REPEATER",
             "type": "REPEATER"
         },
@@ -847,7 +1348,11 @@
                                     }
                                 },
                                 "slot": null,
-                                "styles": null
+                                "styles": {
+                                    "default": {
+                                        "align-self": "center"
+                                    }
+                                }
                             },
                             {
                                 "definition": {
@@ -1221,12 +1726,14 @@
                                 "root": null,
                                 "rules": null,
                                 "styles": {
+                                    "align-items": "center",
                                     "display": "grid",
                                     "gap": "var(--now-scalable-space--xxs)",
                                     "grid-auto-columns": "1fr",
                                     "grid-auto-rows": "1fr",
                                     "grid-template-columns": "1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr",
-                                    "grid-template-rows": "1fr 1fr"
+                                    "grid-template-rows": "1fr",
+                                    "justify-items": "center"
                                 },
                                 "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
                                 "type": "grid"
@@ -1284,6 +1791,7 @@
                     "slot": null,
                     "styles": {
                         "default": {
+                            "align-self": "stretch",
                             "border-color": "RGB(var(--now-color--neutral-5))",
                             "border-style": "solid",
                             "border-width": "var(--now-static-space--xxs)",
@@ -1300,7 +1808,45 @@
                         ]
                     }
                 }
-            ]
+            ],
+            "layout": {
+                "default": {
+                    "children": null,
+                    "items": [
+                        {
+                            "element_id": "queue_row",
+                            "styles": {
+                                "default": {
+                                    "border-color": "RGB(var(--now-color--neutral-5))",
+                                    "border-style": "solid",
+                                    "border-width": "var(--now-static-space--xxs)",
+                                    "padding-bottom": "8px",
+                                    "padding-top": "8px"
+                                },
+                                "queries": [
+                                    {
+                                        "queryId": "custom_ff_1",
+                                        "value": {
+                                            "height": "auto"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "root": null,
+                    "rules": null,
+                    "styles": {
+                        "align-items": "stretch",
+                        "display": "flex",
+                        "flex-direction": "column",
+                        "justify-content": "center"
+                    },
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                    "type": "flex"
+                },
+                "version": "3.1.0"
+            }
         },
         "preset": null,
         "propertyValues": {},
@@ -1315,157 +1861,9 @@
             "type": "CLIENT_TRANSFORM_SCRIPT"
         },
         "slot": null,
-        "styles": null
-    },
-    {
-        "definition": {
-            "id": "d37ce8abca89d02905fed903c8e34d8e",
-            "type": "MACROPONENT"
-        },
-        "elementId": "button_1",
-        "elementLabel": "Button 1",
-        "eventMappings": [
-            {
-                "eventMappingId": "iqdrMPaGAkFQjjggeeLWfeekrHiiP",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_button.NOW_BUTTON#CLICKED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "clientScript": null,
-                        "clientTransformScript": "",
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": {
-                            "apiName": "x_snc_outageiq.NAV_ITEM_SELECTED_RELAY_a5db42b2e1f413107f44a0ea1d8b0fa6",
-                            "payload": {
-                                "container": {
-                                    "external": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    },
-                                    "fields": {
-                                        "type": "JSON_LITERAL",
-                                        "value": {
-                                            "outageSysId": "40b3950798b013107f4421e5094981ac"
-                                        }
-                                    },
-                                    "multiInstField": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    },
-                                    "navigationOptions": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    },
-                                    "params": {
-                                        "container": {
-                                            "tab": {
-                                                "type": "JSON_LITERAL",
-                                                "value": null
-                                            }
-                                        },
-                                        "type": "MAP_CONTAINER"
-                                    },
-                                    "passiveNavigation": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    },
-                                    "redirect": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    },
-                                    "route": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "outage"
-                                    },
-                                    "targetRoute": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    },
-                                    "title": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    }
-                                },
-                                "type": "MAP_CONTAINER"
-                            },
-                            "sysId": "10bcaabae17053107f44a0ea1d8b0fbc"
-                        },
-                        "operation": null,
-                        "targetId": "PddqZYeehhQiiBkeeeeddjjggoKmCOPbVaaE",
-                        "type": "EVENT"
-                    }
-                ]
-            }
-        ],
-        "isHidden": {
-            "type": "JSON_LITERAL",
-            "value": null
-        },
-        "preset": null,
-        "propertyValues": {
-            "active": {
-                "type": "JSON_LITERAL",
-                "value": false
-            },
-            "animatedIcon": {
-                "type": "JSON_LITERAL",
-                "value": null
-            },
-            "configAria": {
-                "type": "JSON_LITERAL",
-                "value": null
-            },
-            "disabled": {
-                "type": "JSON_LITERAL",
-                "value": false
-            },
-            "icon": {
-                "type": "JSON_LITERAL",
-                "value": null
-            },
-            "label": {
-                "type": "TRANSLATION_LITERAL",
-                "value": {
-                    "code": null,
-                    "comment": "",
-                    "message": "Open test Outage"
-                }
-            },
-            "landmark": {
-                "type": "JSON_LITERAL",
-                "value": null
-            },
-            "size": {
-                "type": "JSON_LITERAL",
-                "value": "md"
-            },
-            "tooltipContent": {
-                "type": "TRANSLATION_LITERAL",
-                "value": {
-                    "code": null,
-                    "comment": "",
-                    "message": "Enter a label"
-                }
-            },
-            "variant": {
-                "type": "JSON_LITERAL",
-                "value": "secondary"
-            }
-        },
-        "slot": null,
         "styles": {
             "default": {
-                "align-self": "center"
+                "align-self": "stretch"
             }
         }
     },
@@ -1610,7 +2008,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "outage_number,native_incident,priority,priority_reasons,root_element,status,start_time,actual_restore_time"
+                "value": "outage_number,native_incident,priority,priority_reasons,root_element,status,start_time,actual_restore_time,number"
             },
             "sortType": {
                 "type": "JSON_LITERAL",
@@ -1646,7 +2044,7 @@
         "children": null,
         "items": [
             {
-                "element_id": "heading_1"
+                "element_id": "container_1"
             },
             {
                 "element_id": "column_layout_1"
@@ -1655,10 +2053,10 @@
                 "element_id": "column_layout_2"
             },
             {
-                "element_id": "queue_repeater"
+                "element_id": "column_names"
             },
             {
-                "element_id": "button_1"
+                "element_id": "queue_repeater"
             },
             {
                 "element_id": "button_2"
@@ -1698,23 +2096,31 @@
   "code" : "",
   "comment" : ""
 }, {
+  "message" : "Incident",
+  "code" : "",
+  "comment" : ""
+}, {
   "message" : "Open",
   "code" : "",
   "comment" : ""
 }, {
-  "message" : "Open incidents – PLACEHOLDER",
+  "message" : "Open Outages",
   "code" : "",
   "comment" : ""
 }, {
-  "message" : "Open test Outage",
+  "message" : "Outage",
   "code" : "",
   "comment" : ""
 }, {
-  "message" : "OutageIQ – NOC Command Centre",
+  "message" : "OutageIQ · NOC Command Centre",
   "code" : "",
   "comment" : ""
 }, {
-  "message" : "P1 incidents – PLACEHOLDER",
+  "message" : "Priority",
+  "code" : "",
+  "comment" : ""
+}, {
+  "message" : "Root element",
   "code" : "",
   "comment" : ""
 }, {
@@ -1722,7 +2128,19 @@
   "code" : "",
   "comment" : ""
 }, {
+  "message" : "SLA state",
+  "code" : "",
+  "comment" : ""
+}, {
   "message" : "Simulate Fibre Cut",
+  "code" : "",
+  "comment" : ""
+}, {
+  "message" : "Sites / customers",
+  "code" : "",
+  "comment" : ""
+}, {
+  "message" : "Started",
   "code" : "",
   "comment" : ""
 } ]</required_translations>
@@ -1762,14 +2180,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-11-30 15:24:46</sys_created_on>
         <sys_id>a5db42b2e1f413107f44a0ea1d8b0fa6</sys_id>
-        <sys_mod_count>15</sys_mod_count>
+        <sys_mod_count>36</sys_mod_count>
         <sys_name>NOC Command Centre default</sys_name>
         <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
         <sys_policy/>
         <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
         <sys_update_name>sys_ux_macroponent_a5db42b2e1f413107f44a0ea1d8b0fa6</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-01 10:32:41</sys_updated_on>
+        <sys_updated_on>2026-12-02 08:01:01</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=a5db42b2e1f413107f44a0ea1d8b0fa6"/>
 </record_update>

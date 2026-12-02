@@ -23,6 +23,7 @@
         </element>
         <element label="Selected Option" max_length="32" name="selected_option" reference="x_snc_outageiq_recovery_option" type="reference"/>
         <element label="Service Test Passed" max_length="40" name="service_test_passed" type="boolean"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
         <element label="Outage Number" max_length="40" name="outage_number" type="string"/>
         <element label="ETR Upper" max_length="40" name="etr_upper" type="glide_date_time"/>
         <element label="Start Time" max_length="40" name="start_time" type="glide_date_time"/>

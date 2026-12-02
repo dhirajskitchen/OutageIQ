@@ -166,7 +166,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>35db42b2e1f413107f44a0ea1d8b0fb0</sys_id>
-        <sys_mod_count>15</sys_mod_count>
+        <sys_mod_count>36</sys_mod_count>
         <sys_name>NOC Command Centre default</sys_name>
         <sys_overrides/>
         <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
@@ -174,7 +174,7 @@
         <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
         <sys_update_name>sys_ux_screen_35db42b2e1f413107f44a0ea1d8b0fb0</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-01 10:32:41</sys_updated_on>
+        <sys_updated_on>2026-12-02 08:01:01</sys_updated_on>
     </sys_ux_screen>
     <sys_translated_text action="delete_multiple" query="documentkey=35db42b2e1f413107f44a0ea1d8b0fb0"/>
 </record_update>

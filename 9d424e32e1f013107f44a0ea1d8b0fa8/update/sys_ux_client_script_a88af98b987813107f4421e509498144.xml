@@ -8,21 +8,21 @@
         <required_translations>[]</required_translations>
         <script><![CDATA[function evaluateProperty({ api, context }) {
   const item = (api && api.item) || (context && context.item) || (api && api.context && api.context.item);
-  return (item && item.value && item.value.outage_number) || '–';
+  return (item && item.value && item.value.number) || '–';
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
         <sys_class_name>sys_ux_client_script</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-01 10:32:41</sys_created_on>
         <sys_id>a88af98b987813107f4421e509498144</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>stylized_text_7/now_default/text</sys_name>
         <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
         <sys_policy/>
         <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
         <sys_update_name>sys_ux_client_script_a88af98b987813107f4421e509498144</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-01 10:32:41</sys_updated_on>
+        <sys_updated_on>2026-12-02 07:57:46</sys_updated_on>
         <target>macroponent</target>
         <type>transform</type>
     </sys_ux_client_script>
