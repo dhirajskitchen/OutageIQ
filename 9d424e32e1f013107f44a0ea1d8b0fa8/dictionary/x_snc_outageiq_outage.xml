@@ -25,16 +25,20 @@
         <element label="Service Test Passed" max_length="40" name="service_test_passed" type="boolean"/>
         <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
         <element label="Outage Number" max_length="40" name="outage_number" type="string"/>
+        <element label="ETR Calculated At" max_length="40" name="etr_calculated_at" type="glide_date_time"/>
         <element label="ETR Upper" max_length="40" name="etr_upper" type="glide_date_time"/>
         <element label="Start Time" max_length="40" name="start_time" type="glide_date_time"/>
         <element label="Cause" max_length="225" name="cause" type="string"/>
         <element label="Alarms Cleared" max_length="40" name="alarms_cleared" type="boolean"/>
         <element label="Actual Restore Time" max_length="40" name="actual_restore_time" type="glide_date_time"/>
         <element label="Verified By" max_length="32" name="verified_by" reference="sys_user" type="reference"/>
+        <element label="AI Summary" max_length="8000" name="ai_summary" type="string"/>
         <element label="Priority Reasons" max_length="4000" name="priority_reasons" type="string"/>
+        <element label="ETR Evidence Count" max_length="40" name="etr_evidence_count" type="integer"/>
         <element label="ETR Point" max_length="40" name="etr_point" type="glide_date_time"/>
         <element label="Native Incident" max_length="32" name="native_incident" reference="incident" type="reference"/>
         <element label="Verified At" max_length="40" name="verified_at" type="glide_date_time"/>
+        <element label="ETR Method" max_length="200" name="etr_method" type="string"/>
         <element label="Confidence" max_length="20" name="confidence" type="decimal"/>
         <index name="index">
             <element name="native_incident"/>

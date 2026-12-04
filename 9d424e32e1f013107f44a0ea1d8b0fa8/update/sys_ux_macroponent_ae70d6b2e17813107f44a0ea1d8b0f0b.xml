@@ -6155,8 +6155,8 @@
                                                             "id": "4335ba6dca80378f7ba7a67cd6667bec",
                                                             "type": "MACROPONENT"
                                                         },
-                                                        "elementId": "stylized_text_6",
-                                                        "elementLabel": "Stylized text 6",
+                                                        "elementId": "analysis_status",
+                                                        "elementLabel": "Analysis Status",
                                                         "eventMappings": [],
                                                         "isHidden": {
                                                             "type": "JSON_LITERAL",
@@ -6187,6 +6187,492 @@
                                                         },
                                                         "slot": null,
                                                         "styles": null
+                                                    },
+                                                    {
+                                                        "definition": {
+                                                            "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                            "type": "MACROPONENT"
+                                                        },
+                                                        "elementId": "ai_card",
+                                                        "elementLabel": "AI Card",
+                                                        "eventMappings": [],
+                                                        "isHidden": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": null
+                                                        },
+                                                        "overrides": {
+                                                            "composition": [
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementId": "ai_title",
+                                                                    "elementLabel": "AI Title",
+                                                                    "eventMappings": [],
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "preset": null,
+                                                                    "propertyValues": {
+                                                                        "configAria": {
+                                                                            "container": {},
+                                                                            "type": "MAP_CONTAINER"
+                                                                        },
+                                                                        "css": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "* { }"
+                                                                        },
+                                                                        "tag": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "h4"
+                                                                        },
+                                                                        "text": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "comment": "",
+                                                                                "message": "AI situation summary"
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                },
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementId": "ai_body",
+                                                                    "elementLabel": "AI Body",
+                                                                    "eventMappings": [],
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "preset": null,
+                                                                    "propertyValues": {
+                                                                        "configAria": {
+                                                                            "container": {},
+                                                                            "type": "MAP_CONTAINER"
+                                                                        },
+                                                                        "css": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "* { }"
+                                                                        },
+                                                                        "tag": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "h4"
+                                                                        },
+                                                                        "text": {
+                                                                            "script": {
+                                                                                "apiVersion": "2.0.0",
+                                                                                "controllerElementId": null,
+                                                                                "inlineScript": null,
+                                                                                "scriptSysId": "90362e0cec0d13107f44768c1e0b230e",
+                                                                                "target": null
+                                                                            },
+                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                        }
+                                                                    },
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                }
+                                                            ],
+                                                            "layout": {
+                                                                "default": {
+                                                                    "children": null,
+                                                                    "items": [
+                                                                        {
+                                                                            "element_id": "ai_title"
+                                                                        },
+                                                                        {
+                                                                            "element_id": "ai_body"
+                                                                        }
+                                                                    ],
+                                                                    "root": null,
+                                                                    "rules": null,
+                                                                    "styles": {
+                                                                        "border": "1px solid #d1d5db",
+                                                                        "border-radius": "8px",
+                                                                        "display": "flex",
+                                                                        "flex-direction": "column",
+                                                                        "gap": "8px",
+                                                                        "padding": "16px"
+                                                                    },
+                                                                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                    "type": "flex"
+                                                                },
+                                                                "queries": [
+                                                                    {
+                                                                        "layout": {
+                                                                            "items": [],
+                                                                            "styles": {
+                                                                                "height": "auto"
+                                                                            },
+                                                                            "type": "flex"
+                                                                        },
+                                                                        "queryId": "custom_ff_1"
+                                                                    }
+                                                                ],
+                                                                "version": "3.1.0"
+                                                            }
+                                                        },
+                                                        "preset": null,
+                                                        "propertyValues": {
+                                                            "ariaRegionHeadingLevel": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "1"
+                                                            },
+                                                            "ariaRegionName": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "comment": "",
+                                                                    "message": ""
+                                                                }
+                                                            },
+                                                            "ariaRole": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": ""
+                                                            },
+                                                            "hideEmptyStateUi": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": true
+                                                            },
+                                                            "includeAriaHeading": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "slotWrapperBehavior": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "fullheight"
+                                                            },
+                                                            "type": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "section"
+                                                            }
+                                                        },
+                                                        "slot": null,
+                                                        "styles": {
+                                                            "default": {},
+                                                            "queries": [
+                                                                {
+                                                                    "queryId": "custom_ff_1",
+                                                                    "value": {
+                                                                        "height": "auto"
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    },
+                                                    {
+                                                        "definition": {
+                                                            "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                            "type": "MACROPONENT"
+                                                        },
+                                                        "elementId": "etr_card",
+                                                        "elementLabel": "ETR Card",
+                                                        "eventMappings": [],
+                                                        "isHidden": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": null
+                                                        },
+                                                        "overrides": {
+                                                            "composition": [
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementId": "etr_title",
+                                                                    "elementLabel": "ETR Title",
+                                                                    "eventMappings": [],
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "preset": null,
+                                                                    "propertyValues": {
+                                                                        "configAria": {
+                                                                            "container": {},
+                                                                            "type": "MAP_CONTAINER"
+                                                                        },
+                                                                        "css": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "* { }"
+                                                                        },
+                                                                        "tag": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "h4"
+                                                                        },
+                                                                        "text": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "comment": "",
+                                                                                "message": "Estimated time to restore"
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                },
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementId": "etr_body",
+                                                                    "elementLabel": "ETR Body",
+                                                                    "eventMappings": [],
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "preset": null,
+                                                                    "propertyValues": {
+                                                                        "configAria": {
+                                                                            "container": {},
+                                                                            "type": "MAP_CONTAINER"
+                                                                        },
+                                                                        "css": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "* { }"
+                                                                        },
+                                                                        "tag": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "h4"
+                                                                        },
+                                                                        "text": {
+                                                                            "script": {
+                                                                                "apiVersion": "2.0.0",
+                                                                                "controllerElementId": null,
+                                                                                "inlineScript": null,
+                                                                                "scriptSysId": "d0362e0cec0d13107f44768c1e0b230e",
+                                                                                "target": null
+                                                                            },
+                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                        }
+                                                                    },
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                }
+                                                            ],
+                                                            "layout": {
+                                                                "default": {
+                                                                    "children": null,
+                                                                    "items": [
+                                                                        {
+                                                                            "element_id": "etr_title"
+                                                                        },
+                                                                        {
+                                                                            "element_id": "etr_body"
+                                                                        }
+                                                                    ],
+                                                                    "root": null,
+                                                                    "rules": null,
+                                                                    "styles": {
+                                                                        "border": "1px solid #d1d5db",
+                                                                        "border-radius": "8px",
+                                                                        "display": "flex",
+                                                                        "flex-direction": "column",
+                                                                        "gap": "8px",
+                                                                        "padding": "16px"
+                                                                    },
+                                                                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                    "type": "flex"
+                                                                },
+                                                                "queries": [
+                                                                    {
+                                                                        "layout": {
+                                                                            "items": [],
+                                                                            "styles": {
+                                                                                "height": "auto"
+                                                                            },
+                                                                            "type": "flex"
+                                                                        },
+                                                                        "queryId": "custom_ff_1"
+                                                                    }
+                                                                ],
+                                                                "version": "3.1.0"
+                                                            }
+                                                        },
+                                                        "preset": null,
+                                                        "propertyValues": {
+                                                            "ariaRegionHeadingLevel": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "1"
+                                                            },
+                                                            "ariaRegionName": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "comment": "",
+                                                                    "message": ""
+                                                                }
+                                                            },
+                                                            "ariaRole": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": ""
+                                                            },
+                                                            "hideEmptyStateUi": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": true
+                                                            },
+                                                            "includeAriaHeading": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "slotWrapperBehavior": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "fullheight"
+                                                            },
+                                                            "type": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "section"
+                                                            }
+                                                        },
+                                                        "slot": null,
+                                                        "styles": {
+                                                            "default": {},
+                                                            "queries": [
+                                                                {
+                                                                    "queryId": "custom_ff_1",
+                                                                    "value": {
+                                                                        "height": "auto"
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    },
+                                                    {
+                                                        "definition": {
+                                                            "id": "d37ce8abca89d02905fed903c8e34d8e",
+                                                            "type": "MACROPONENT"
+                                                        },
+                                                        "elementId": "refresh_analysis_button",
+                                                        "elementLabel": "Refresh Analysis Button",
+                                                        "eventMappings": [
+                                                            {
+                                                                "eventMappingId": "eehhhmddKfddmBEgSjjggsNWjjjyRwtee",
+                                                                "isConfiguration": false,
+                                                                "offRowStorageId": null,
+                                                                "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                "sourceEventCorrelationId": null,
+                                                                "sourceEventDefinition": {
+                                                                    "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                    "id": null,
+                                                                    "type": "UXEVENT"
+                                                                },
+                                                                "sourceEventSysId": null,
+                                                                "targets": [
+                                                                    {
+                                                                        "broker": null,
+                                                                        "clientScript": null,
+                                                                        "clientTransformScript": "",
+                                                                        "conditional": null,
+                                                                        "declarativeAction": null,
+                                                                        "event": {
+                                                                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                                            "payload": {
+                                                                                "type": "JSON_LITERAL",
+                                                                                "value": {
+                                                                                    "propName": "analsys_view",
+                                                                                    "value": {
+                                                                                        "ai_body": "",
+                                                                                        "etr_body": "",
+                                                                                        "status": "Loading analysis…"
+                                                                                    }
+                                                                                }
+                                                                            },
+                                                                            "sysId": "32408b42ff7a10109046e490703bf176"
+                                                                        },
+                                                                        "operation": null,
+                                                                        "targetId": "ffccDQReehhddZDkffVjjhhiiGnlRffffRrM",
+                                                                        "type": "EVENT"
+                                                                    },
+                                                                    {
+                                                                        "broker": null,
+                                                                        "clientScript": null,
+                                                                        "clientTransformScript": "",
+                                                                        "conditional": null,
+                                                                        "declarativeAction": null,
+                                                                        "event": null,
+                                                                        "operation": {
+                                                                            "dataBrokerId": "9664d48053461010cbc2ddeeff7b128e",
+                                                                            "operationName": "REFRESH",
+                                                                            "parentResourceId": "outage_record",
+                                                                            "payload": {
+                                                                                "type": "JSON_LITERAL",
+                                                                                "value": {}
+                                                                            }
+                                                                        },
+                                                                        "targetId": "eeJvDZPweeBaahhPjjeAGsdAddtFwQ",
+                                                                        "type": "DATABROKER_OP"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ],
+                                                        "isHidden": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": null
+                                                        },
+                                                        "preset": null,
+                                                        "propertyValues": {
+                                                            "active": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "animatedIcon": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": null
+                                                            },
+                                                            "configAria": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": null
+                                                            },
+                                                            "disabled": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "icon": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": null
+                                                            },
+                                                            "label": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "comment": "",
+                                                                    "message": "Refresh Analysis"
+                                                                }
+                                                            },
+                                                            "landmark": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": null
+                                                            },
+                                                            "size": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "md"
+                                                            },
+                                                            "tooltipContent": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "comment": "",
+                                                                    "message": "Enter a label"
+                                                                }
+                                                            },
+                                                            "variant": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "secondary"
+                                                            }
+                                                        },
+                                                        "slot": null,
+                                                        "styles": null
                                                     }
                                                 ],
                                                 "layout": {
@@ -6194,14 +6680,25 @@
                                                         "children": null,
                                                         "items": [
                                                             {
-                                                                "element_id": "stylized_text_6"
+                                                                "element_id": "analysis_status"
+                                                            },
+                                                            {
+                                                                "element_id": "ai_card"
+                                                            },
+                                                            {
+                                                                "element_id": "etr_card"
+                                                            },
+                                                            {
+                                                                "element_id": "refresh_analysis_button"
                                                             }
                                                         ],
                                                         "root": null,
                                                         "styles": {
                                                             "align-items": "stretch",
                                                             "box-sizing": "border-box",
+                                                            "display": "flex",
                                                             "flex-direction": "column",
+                                                            "gap": "16px",
                                                             "height": "100%",
                                                             "justify-content": "flex-start",
                                                             "overflow": "auto"
@@ -6209,6 +6706,10 @@
                                                         "type": "flex"
                                                     },
                                                     "disableAutoReflow": true,
+                                                    "styleClass": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": ""
+                                                    },
                                                     "version": "3.1.0"
                                                 }
                                             },
@@ -7341,6 +7842,63 @@
                         "operation": null,
                         "targetId": "UhGzufrcBaaeeddEjjosKoiYgccmYt",
                         "type": "CLIENT_SCRIPT"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": {
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            },
+                            "sysId": "50362e0cec0d13107f44768c1e0b230e"
+                        },
+                        "clientTransformScript": "",
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "targetId": "RbbeeddoceehhOiBaawGjjffwOKBeepckBE",
+                        "type": "CLIENT_SCRIPT"
+                    }
+                ]
+            },
+            {
+                "eventMappingId": "csBSdvqccCEHddjjukKffxgLfQHE",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_FAILED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_FAILED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "clientTransformScript": "",
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "propName": "analsys_view",
+                                    "value": {
+                                        "ai_body": "",
+                                        "etr_body": "",
+                                        "status": "Could not load the analysis. Press Refresh."
+                                    }
+                                }
+                            },
+                            "sysId": "32408b42ff7a10109046e490703bf176"
+                        },
+                        "operation": null,
+                        "targetId": "eYddTuPzCDEmcceeddNgKRrsFmxIe",
+                        "type": "EVENT"
                     }
                 ]
             }
@@ -7361,7 +7919,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "status,outage_number,native_incident,priority,root_element,start_time,etr_point,etr_lower,etr_upper,cause,number"
+                "value": "status,outage_number,native_incident,priority,root_element,start_time,etr_point,etr_lower,etr_upper,cause,number,ai_summary,etr_method,confidence,etr_evidence_count,etr_calculated_at"
             },
             "returnTableMetadata": {
                 "type": "JSON_LITERAL",
@@ -7951,6 +8509,10 @@
   "code" : "",
   "comment" : ""
 }, {
+  "message" : "AI situation summary",
+  "code" : "",
+  "comment" : ""
+}, {
   "message" : "Alarm type",
   "code" : "",
   "comment" : ""
@@ -7991,6 +8553,10 @@
   "code" : "",
   "comment" : ""
 }, {
+  "message" : "Estimated time to restore",
+  "code" : "",
+  "comment" : ""
+}, {
   "message" : "Event ID",
   "code" : "",
   "comment" : ""
@@ -8020,6 +8586,10 @@
   "comment" : ""
 }, {
   "message" : "Reference records. Impact not yet calculated",
+  "code" : "",
+  "comment" : ""
+}, {
+  "message" : "Refresh Analysis",
   "code" : "",
   "comment" : ""
 }, {
@@ -8144,6 +8714,22 @@
         "name": "expanded_node",
         "shape": "",
         "valueType": "string"
+    },
+    {
+        "description": null,
+        "fieldType": "json",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": {
+                "ai_body": "",
+                "etr_body": "",
+                "status": "Loading analysis…"
+            }
+        },
+        "label": "newClientStateParam1",
+        "name": "analsys_view",
+        "shape": "",
+        "valueType": "json"
     }
 ]</state_properties>
         <style_config>{}</style_config>
@@ -8151,14 +8737,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-11-30 15:45:04</sys_created_on>
         <sys_id>ae70d6b2e17813107f44a0ea1d8b0f0b</sys_id>
-        <sys_mod_count>105</sys_mod_count>
+        <sys_mod_count>109</sys_mod_count>
         <sys_name>Outage Workspace default</sys_name>
         <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
         <sys_policy/>
         <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
         <sys_update_name>sys_ux_macroponent_ae70d6b2e17813107f44a0ea1d8b0f0b</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 12:18:18</sys_updated_on>
+        <sys_updated_on>2026-12-04 14:49:02</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=ae70d6b2e17813107f44a0ea1d8b0f0b"/>
 </record_update>

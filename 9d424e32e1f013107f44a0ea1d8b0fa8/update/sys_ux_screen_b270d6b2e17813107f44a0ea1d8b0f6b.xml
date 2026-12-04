@@ -209,7 +209,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>b270d6b2e17813107f44a0ea1d8b0f6b</sys_id>
-        <sys_mod_count>105</sys_mod_count>
+        <sys_mod_count>109</sys_mod_count>
         <sys_name>Outage Workspace default</sys_name>
         <sys_overrides/>
         <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
@@ -217,7 +217,7 @@
         <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
         <sys_update_name>sys_ux_screen_b270d6b2e17813107f44a0ea1d8b0f6b</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-03 12:18:18</sys_updated_on>
+        <sys_updated_on>2026-12-04 14:49:02</sys_updated_on>
     </sys_ux_screen>
     <sys_translated_text action="delete_multiple" query="documentkey=b270d6b2e17813107f44a0ea1d8b0f6b"/>
 </record_update>
