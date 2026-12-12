@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_outageiq.OutageCorrelationService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Correlates related network alarms into a single native Incident and linked Outage record.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>OutageCorrelationService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var OutageCorrelationService = Class.create();
+
+OutageCorrelationService.prototype = {
+
+    initialize: function() {},
+
+    _validate: function(table, fields) {
+
+        var gr = new GlideRecord(table);
+
+        if (!gr.isValid()) {
+            throw new Error('Invalid table: ' + table);
+        }
+
+        for (var i = 0; i < fields.length; i++) {
+            if (!gr.isValidField(fields[i])) {
+                throw new Error(
+                    'Missing field: ' + table + '.' + fields[i]
+                );
+            }
+        }
+    },
+
+    correlate: function(correlationKey) {
+
+        // 1. Validate access.
+
+        if (!gs.hasRole('x_snc_outageiq.admin') &&
+            !gs.hasRole('x_snc_outageiq.noc_engineer') &&
+            !gs.hasRole('x_snc_outageiq.noc_lead')) {
+            throw new Error('Unauthorized access');
+        }
+
+        if (!correlationKey) {
+            throw new Error('Correlation key required');
+        }
+
+        var eventTable = 'x_snc_outageiq_network_event';
+        var outageTable = 'x_snc_outageiq_outage';
+
+        // 2. Validate required fields before writing.
+
+        this._validate(eventTable, [
+            'event_id',
+            'source_element',
+            'alarm_type',
+            'event_time',
+            'correlation_key',
+            'native_incident',
+            'outage',
+            'state'
+        ]);
+
+        this._validate(outageTable, [
+            'outage_number',
+            'native_incident',
+            'root_element',
+            'start_time',
+            'cause',
+            'priority',
+            'status',
+            'correlation_key',
+            'region',
+            'alarms_cleared',
+            'service_test_passed'
+        ]);
+
+        this._validate('incident', [
+            'number',
+            'correlation_id',
+            'short_description',
+            'description',
+            'impact',
+            'urgency',
+            'priority',
+            'assignment_group',
+            'active'
+        ]);
+
+        // 3. Identify the root fibre element.
+
+        var root = new GlideRecord(
+            'x_snc_outageiq_network_element'
+        );
+
+        if (!root.get('element_id', 'FIB-CHN-07A')) {
+            throw new Error('Root element not found');
+        }
+
+        var rootId = root.getUniqueValue();
+
+        // 4. Retrieve matching network events.
+
+        var events = new GlideRecord(eventTable);
+
+        events.addQuery('correlation_key', correlationKey);
+        events.orderBy('event_time');
+        events.query();
+
+        var eventIds = [];
+        var linkedOutageId = '';
+        var linkedIncidentId = '';
+        var startTime = '';
+        var hasRootAlarm = false;
+
+        while (events.next()) {
+
+            if (!startTime) {
+                startTime = events.getValue('event_time');
+            }
+
+            eventIds.push(events.getUniqueValue());
+
+            if (events.getValue('source_element') == rootId &&
+                events.getValue('alarm_type') == 'loss_of_signal') {
+                hasRootAlarm = true;
+            }
+
+            var currentOutage = events.getValue('outage');
+            var currentIncident =
+                events.getValue('native_incident');
+
+            if (currentOutage) {
+
+                if (linkedOutageId &&
+                    linkedOutageId != currentOutage) {
+                    throw new Error(
+                        'Events reference multiple outages'
+                    );
+                }
+
+                linkedOutageId = currentOutage;
+            }
+
+            if (currentIncident) {
+
+                if (linkedIncidentId &&
+                    linkedIncidentId != currentIncident) {
+                    throw new Error(
+                        'Events reference multiple incidents'
+                    );
+                }
+
+                linkedIncidentId = currentIncident;
+            }
+        }
+
+        if (!eventIds.length || !hasRootAlarm || !startTime) {
+            throw new Error(
+                'Required network alarm evidence is missing'
+            );
+        }
+
+        // 5. Reuse the outage already linked to events.
+
+        var outage = new GlideRecord(outageTable);
+        var existing = false;
+
+        if (linkedOutageId) {
+
+            if (!outage.get(linkedOutageId)) {
+                throw new Error(
+                    'Linked outage does not exist'
+                );
+            }
+
+            existing = true;
+
+        } else {
+
+            // Search by correlation key and root.
+
+            outage.addQuery(
+                'correlation_key', correlationKey
+            );
+
+            outage.addQuery('root_element', rootId);
+            outage.addQuery('status', '!=', 'resolved');
+            outage.setLimit(2);
+            outage.query();
+
+            if (outage.getRowCount() > 1) {
+                throw new Error(
+                    'Multiple matching outages found'
+                );
+            }
+
+            existing = outage.next();
+        }
+
+        // 6. Fallback using a fresh GlideRecord.
+
+        if (!existing) {
+
+            var from = new GlideDateTime(startTime);
+            from.addSeconds(-900);
+
+            var to = new GlideDateTime(startTime);
+            to.addSeconds(900);
+
+            var fallback = new GlideRecord(outageTable);
+
+            fallback.addQuery('root_element', rootId);
+            fallback.addQuery('status', '!=', 'resolved');
+
+            fallback.addQuery(
+                'start_time', '>=', from.getValue()
+            );
+
+            fallback.addQuery(
+                'start_time', '<=', to.getValue()
+            );
+
+            fallback.setLimit(2);
+            fallback.query();
+
+            if (fallback.getRowCount() > 1) {
+                throw new Error(
+                    'Multiple outages in correlation window'
+                );
+            }
+
+            if (fallback.next()) {
+                outage = fallback;
+                existing = true;
+            }
+        }
+
+        var incidentId = '';
+        var incidentNumber = '';
+        var outageId = '';
+        var outageNumber = '';
+        var created = false;
+
+        // 7. Reuse existing Incident and Outage.
+
+        if (existing) {
+
+            if (outage.getValue('root_element') != rootId) {
+                throw new Error('Outage root mismatch');
+            }
+
+            outageId = outage.getUniqueValue();
+            outageNumber = outage.getValue('outage_number');
+            incidentId = outage.getValue('native_incident');
+
+            if (linkedIncidentId &&
+                linkedIncidentId != incidentId) {
+                throw new Error('Incident reference mismatch');
+            }
+
+            var existingIncident = new GlideRecord('incident');
+
+            if (!incidentId ||
+                !existingIncident.get(incidentId)) {
+                throw new Error('Invalid linked incident');
+            }
+
+            incidentNumber =
+                existingIncident.getValue('number');
+
+        } else {
+
+            // 8. Reuse an incident from a partial run.
+
+            var prior = new GlideRecord('incident');
+
+            if (linkedIncidentId) {
+
+                if (!prior.get(linkedIncidentId)) {
+                    throw new Error('Linked incident missing');
+                }
+
+                incidentId = prior.getUniqueValue();
+                incidentNumber = prior.getValue('number');
+
+            } else {
+
+                prior.addQuery(
+                    'correlation_id', correlationKey
+                );
+
+                prior.addQuery('active', true);
+                prior.setLimit(2);
+                prior.query();
+
+                if (prior.getRowCount() > 1) {
+                    throw new Error(
+                        'Multiple matching incidents found'
+                    );
+                }
+
+                if (prior.next()) {
+                    incidentId = prior.getUniqueValue();
+                    incidentNumber = prior.getValue('number');
+                }
+            }
+
+            // 9. Create Incident only when necessary.
+
+            if (!incidentId) {
+
+                var group = new GlideRecord('sys_user_group');
+
+                if (!group.get('name', 'NOC Engineers')) {
+                    throw new Error('NOC Engineers not found');
+                }
+
+                var incident = new GlideRecord('incident');
+                incident.initialize();
+
+                incident.setValue(
+                    'short_description', 'Chennai Fibre Cut'
+                );
+
+                incident.setValue(
+                    'description',
+                    'Simulated Chennai South fibre outage. ' +
+                    'Root: FIB-CHN-07A. ' +
+                    'Related alarms: ' + eventIds.length
+                );
+
+                incident.setValue('impact', '1');
+                incident.setValue('urgency', '1');
+                incident.setValue('priority', '1');
+
+                incident.setValue(
+                    'assignment_group', group.getUniqueValue()
+                );
+
+                incident.setValue(
+                    'correlation_id', correlationKey
+                );
+
+                incidentId = incident.insert();
+
+                if (!incidentId) {
+                    throw new Error('Incident creation failed');
+                }
+
+                incidentId = String(incidentId);
+
+                if (!incident.get(incidentId)) {
+                    throw new Error('Cannot retrieve incident');
+                }
+
+                incidentNumber = incident.getValue('number');
+            }
+
+            // Check again for an outage linked to this incident.
+
+            var byIncident = new GlideRecord(outageTable);
+
+            byIncident.addQuery(
+                'native_incident', incidentId
+            );
+
+            byIncident.setLimit(2);
+            byIncident.query();
+
+            if (byIncident.getRowCount() > 1) {
+                throw new Error(
+                    'Multiple outages for the same incident'
+                );
+            }
+
+            if (byIncident.next()) {
+
+                if (byIncident.getValue('root_element') != rootId) {
+                    throw new Error('Outage root mismatch');
+                }
+
+                outageId = byIncident.getUniqueValue();
+
+                outageNumber =
+                    byIncident.getValue('outage_number');
+
+            } else {
+
+                // 10. Create the Outage.
+
+                var newOutage = new GlideRecord(outageTable);
+                newOutage.initialize();
+
+                outageNumber = 'OUT-' + incidentNumber;
+
+                newOutage.setValue(
+                    'outage_number', outageNumber
+                );
+
+                newOutage.setValue(
+                    'native_incident', incidentId
+                );
+
+                newOutage.setValue('root_element', rootId);
+                newOutage.setValue('start_time', startTime);
+                newOutage.setValue('cause', 'Fibre Cut');
+                newOutage.setValue('priority', '1');
+                newOutage.setValue('status', 'detected');
+
+                newOutage.setValue(
+                    'correlation_key', correlationKey
+                );
+
+                newOutage.setValue('region', 'Chennai South');
+                newOutage.setValue('alarms_cleared', false);
+                newOutage.setValue('service_test_passed', false);
+
+                outageId = newOutage.insert();
+
+                if (!outageId) {
+                    throw new Error('Outage creation failed');
+                }
+
+                outageId = String(outageId);
+                created = true;
+            }
+        }
+
+        // 11. Link alarms without unnecessary updates.
+
+        var linkedCount = 0;
+
+        for (var i = 0; i < eventIds.length; i++) {
+
+            var alarm = new GlideRecord(eventTable);
+
+            if (!alarm.get(eventIds[i])) {
+                throw new Error('Original alarm missing');
+            }
+
+            var changed = false;
+
+            if (alarm.getValue('native_incident') != incidentId) {
+                alarm.setValue('native_incident', incidentId);
+                changed = true;
+            }
+
+            if (alarm.getValue('outage') != outageId) {
+                alarm.setValue('outage', outageId);
+                changed = true;
+            }
+
+            var state = alarm.getValue('state');
+
+            if (state != 'cleared' && state != 'correlated') {
+                alarm.setValue('state', 'correlated');
+                changed = true;
+            }
+
+            if (changed && !alarm.update()) {
+                throw new Error('Alarm update failed');
+            }
+
+            linkedCount++;
+        }
+
+        return {
+            success: true,
+            created: created,
+            correlation_key: correlationKey,
+            incident_sys_id: String(incidentId),
+            incident_number: incidentNumber,
+            outage_sys_id: String(outageId),
+            outage_number: outageNumber,
+            linked_alarms: linkedCount
+        };
+    },
+
+    type: 'OutageCorrelationService'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 17:10:24</sys_created_on>
+        <sys_id>01a78b0cec0153107f44768c1e0b23e5</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>OutageCorrelationService</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_script_include_01a78b0cec0153107f44768c1e0b23e5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 17:08:04</sys_updated_on>
+    </sys_script_include>
+</record_update>

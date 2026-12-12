@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Outage Workspace default">ae70d6b2e17813107f44a0ea1d8b0f0b</macroponent>
+        <name>stepper_1/now_default/items</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function evaluateProperty({ api }) {
+  // ▼ ONLY CHANGE THIS LINE while testing
+  const DONE = { progress: 'done' };
+  const REJECTED = { icon: 'circle-close-fill'}; 
+
+  const dr = api.data.outage_record || {};
+  const items = (dr.result && dr.result.items) || dr.items || (dr.output && dr.output.items) || [];
+  const f = items.find(i => i.label === 'status');
+  const status = f ? f.id : '';
+
+  const STAGES = [
+    { id: 'detected',             label: 'Detected' },
+    { id: 'investigating',        label: 'Investigating' },
+    { id: 'pending_approval',     label: 'Pending approval' },
+    { id: 'approved',             label: 'Approved' },
+    { id: 'recovery_in_progress', label: 'In recovery' },
+    { id: 'pending_verification', label: 'Pending verification' },
+    { id: 'resolved',             label: 'Resolved' }
+  ];
+
+  const rejected = status === 'rejected';
+  const current = STAGES.findIndex(s => s.id === (rejected ? 'approved' : status));
+
+    return STAGES.map((s, i) => {
+    const item = {
+      id: s.id,
+      label: (rejected && s.id === 'approved') ? 'Rejected' : s.label
+    };
+    if (current === -1) return item;
+    if (rejected && i === current) return Object.assign(item, REJECTED);
+    const isDone = i < current || (s.id === 'resolved' && status === 'resolved');
+    return isDone ? Object.assign(item, DONE) : item;
+  });
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 06:08:38</sys_created_on>
+        <sys_id>d90e09cb983013107f4421e509498165</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name>stepper_1/now_default/items</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_ux_client_script_d90e09cb983013107f4421e509498165</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 06:25:48</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

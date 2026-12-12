@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="3d74873ee13453107f44a0ea1d8b0f2e" label="Network Event" max_length="40" name="x_snc_outageiq_network_event" type="collection">
+        <element choice="1" label="Alarm Type" max_length="40" name="alarm_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Loss of Signal" sequence="100" value="loss_of_signal"/>
+                <element inactive_on_update="false" label="Cell Down" sequence="400" value="cell_down"/>
+                <element inactive_on_update="false" label="Node Unreachable" sequence="300" value="node_unreachable"/>
+                <element inactive_on_update="false" label="Link Down" sequence="200" value="link_down"/>
+                <element inactive_on_update="false" label="Service Degradation" sequence="500" value="service_degradation"/>
+            </choice>
+        </element>
+        <element label="Event ID" max_length="100" name="event_id" type="string"/>
+        <element label="Outage" max_length="32" name="outage" reference="x_snc_outageiq_outage" type="reference"/>
+        <element label="Correlation Key" max_length="100" name="correlation_key" type="string"/>
+        <element label="Event Time" max_length="40" name="event_time" type="glide_date_time"/>
+        <element label="Source Element" max_length="32" name="source_element" reference="x_snc_outageiq_network_element" type="reference"/>
+        <element choice="1" default="new" label="State" max_length="40" name="state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Correlated" sequence="200" value="correlated"/>
+                <element inactive_on_update="false" label="Cleared" sequence="300" value="cleared"/>
+                <element inactive_on_update="false" label="New" sequence="100" value="new"/>
+            </choice>
+        </element>
+        <element label="Native Incident" max_length="32" name="native_incident" reference="incident" type="reference"/>
+        <element choice="1" label="Severity" max_length="40" name="severity" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Warning" sequence="400" value="warning"/>
+                <element inactive_on_update="false" label="Major" sequence="200" value="major"/>
+                <element inactive_on_update="false" label="Minor" sequence="300" value="minor"/>
+                <element inactive_on_update="false" label="Critical" sequence="100" value="critical"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="source_element"/>
+        </index>
+        <index name="index2">
+            <element name="outage"/>
+        </index>
+        <index name="index3">
+            <element name="native_incident"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_outageiq.OutageEventSimulator</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Generates five simulated network alarms for the Chennai South fibre-cut scenario.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>OutageEventSimulator</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var OutageEventSimulator = Class.create();
+OutageEventSimulator.prototype = {
+    initialize: function() {},
+
+    simulateFibreCut: function() {
+
+        if (!gs.hasRole('x_snc_outageiq.admin') &&
+            !gs.hasRole('x_snc_outageiq.noc_engineer') &&
+            !gs.hasRole('x_snc_outageiq.noc_lead')) {
+            throw new Error('Unauthorized simulator access');
+        }
+
+        var correlationKey = 'CHN-FIB-07A-DEMO-001';
+        var eventTime = new GlideDateTime();
+
+        var alarms = [
+            {
+                id: 'EVT-CHN-001',
+                element: 'AGG-CHN-07',
+                type: 'link_down',
+                severity: 'major'
+            },
+            {
+                id: 'EVT-CHN-002',
+                element: 'FIB-CHN-07A',
+                type: 'loss_of_signal',
+                severity: 'critical'
+            },
+            {
+                id: 'EVT-CHN-003',
+                element: 'ENB-CHN-VEL-01',
+                type: 'node_unreachable',
+                severity: 'major'
+            },
+            {
+                id: 'EVT-CHN-004',
+                element: 'ENB-CHN-TAR-02',
+                type: 'node_unreachable',
+                severity: 'major'
+            },
+            {
+                id: 'EVT-CHN-005',
+                element: 'ENB-CHN-GUI-03',
+                type: 'node_unreachable',
+                severity: 'major'
+            }
+        ];
+
+        var created = 0;
+        var skipped = 0;
+        var eventIds = [];
+
+        // Validate all source elements before insertion.
+        for (var i = 0; i < alarms.length; i++) {
+
+            var element = new GlideRecord(
+                'x_snc_outageiq_network_element'
+            );
+
+            if (!element.get('element_id', alarms[i].element)) {
+                throw new Error(
+                    'Missing network element: ' + alarms[i].element
+                );
+            }
+
+            alarms[i].sourceId = element.getUniqueValue();
+        }
+
+        // Create alarms and prevent duplicate records.
+        for (var j = 0; j < alarms.length; j++) {
+
+            var alarm = alarms[j];
+
+            var event = new GlideRecord(
+                'x_snc_outageiq_network_event'
+            );
+
+            if (event.get('event_id', alarm.id)) {
+                skipped++;
+                eventIds.push(event.getUniqueValue());
+                continue;
+            }
+
+            event.initialize();
+            event.setValue('event_id', alarm.id);
+            event.setValue('source_element', alarm.sourceId);
+            event.setValue('alarm_type', alarm.type);
+            event.setValue('severity', alarm.severity);
+            event.setValue('event_time', eventTime.getValue());
+            event.setValue('correlation_key', correlationKey);
+            event.setValue('state', 'new');
+
+            var sysId = event.insert();
+
+            if (!sysId) {
+                throw new Error(
+                    'Failed to create event: ' + alarm.id
+                );
+            }
+
+            eventIds.push(String(sysId));
+            created++;
+        }
+
+        return {
+            success: true,
+            correlation_key: correlationKey,
+            created: created,
+            skipped: skipped,
+            event_ids: eventIds
+        };
+    },
+
+    type: 'OutageEventSimulator'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 19:12:18</sys_created_on>
+        <sys_id>41a25923b47c53107f449de23d7c6dd0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>OutageEventSimulator</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_script_include_41a25923b47c53107f449de23d7c6dd0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 19:12:18</sys_updated_on>
+    </sys_script_include>
+</record_update>

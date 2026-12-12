@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Outage Workspace default">ae70d6b2e17813107f44a0ea1d8b0f0b</macroponent>
+        <name>onOptionsLoaded</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function handler({ api }) {
+  const raw = (api.data.decision_options || {}).results || [];
+  const val = (r, n) => (r[n] && r[n].value !== null && r[n].value !== undefined) ? String(r[n].value) : '';
+  const disp = (r, n) => (r[n] && r[n].displayValue) ? String(r[n].displayValue) : val(r, n);
+  const or = (v, f) => v === '' ? f : v;
+  const nice = v => v ? v.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()) : '';
+
+  const rows = raw.map(r => {
+    const f = val(r, 'feasible');
+    const feasible = (f === 'true' || f === '1');
+    const score = n => or(disp(r, n), 'Not evaluated');
+
+    const lines = [
+      or(val(r, 'option_code'), 'No code') + ' · ' + or(nice(val(r, 'option_type')), 'Type not provided'),
+      feasible ? 'Feasible' : 'Not feasible: ' + or(disp(r, 'infeasible_reason'), 'reason not provided'),
+      'ETR: ' + or(disp(r, 'etr_lower'), 'not provided') + ' to ' + or(disp(r, 'etr_upper'), 'not provided'),
+      'Business / SLA (40%): ' + score('business_score'),
+      'Restoration (25%): ' + score('restoration_score'),
+      'Confidence (20%): ' + score('confidence_score'),
+      'Speed (15%): ' + score('speed_score'),
+      'Total score: ' + score('total_score'),
+      'Recommendation: ' + or(nice(val(r, 'recommendation_state')), 'Not evaluated')
+    ];
+
+    return {
+      sys_id: (r._row_data && r._row_data.uniqueValue) || '',
+      code: val(r, 'option_code'),
+      feasible: feasible,
+      rec_state: val(r, 'recommendation_state'),
+      text: lines.join('\n')
+    };
+  });
+
+  // Order comes from the resource (Order by total_score, descending), not from the browser.
+  api.setState('option_rows', rows);
+  api.setState('option_state', rows.length ? 'ready' : 'empty');
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 15:01:52</sys_created_on>
+        <sys_id>2d7faf14c5cd13107f44cc9f03730b48</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>onOptionsLoaded</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_ux_client_script_2d7faf14c5cd13107f44cc9f03730b48</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 08:09:21</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

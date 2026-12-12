@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Outage Workspace default">ae70d6b2e17813107f44a0ea1d8b0f0b</macroponent>
+        <name>services_toggle/now_default/label</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function evaluateProperty({ api }) {
+  const row = (api.item && (api.item.value || api.item)) || {};
+  return row.expanded ? 'Hide' : 'Details';
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 12:02:31</sys_created_on>
+        <sys_id>f8a0e8b7497013107f4442c805c66c7c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>services_toggle/now_default/label</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_ux_client_script_f8a0e8b7497013107f4442c805c66c7c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 12:02:31</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

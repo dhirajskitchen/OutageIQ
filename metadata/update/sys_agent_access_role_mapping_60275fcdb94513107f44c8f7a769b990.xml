@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_agent_access_role_mapping">
+    <sys_agent_access_role_mapping action="INSERT_OR_UPDATE">
+        <agent_access_config display_value="750ebc41c80513107f44ae90195ece36">d427dbcdb94513107f44c8f7a769b95a</agent_access_config>
+        <role display_value="itil" name="itil">282bf1fac6112285017366cb5f867469</role>
+        <sys_class_name>sys_agent_access_role_mapping</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 20:40:06</sys_created_on>
+        <sys_id>60275fcdb94513107f44c8f7a769b990</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>750ebc41c80513107f44ae90195ece36.itil</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_agent_access_role_mapping_60275fcdb94513107f44c8f7a769b990</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 20:40:06</sys_updated_on>
+    </sys_agent_access_role_mapping>
+</record_update>

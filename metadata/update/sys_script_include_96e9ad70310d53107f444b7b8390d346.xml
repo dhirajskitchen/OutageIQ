@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_outageiq.BlastRadiusService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Calculates affected network elements, sites, cells, circuits, services, customers and subscriber impact.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>BlastRadiusService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var BlastRadiusService = Class.create();
+
+BlastRadiusService.prototype = {
+
+    initialize: function() {
+        this.prefix = 'x_snc_outageiq_';
+    },
+
+    _validate: function(table, fields) {
+
+        var gr = new GlideRecord(this.prefix + table);
+
+        if (!gr.isValid()) {
+            throw new Error('Invalid table: ' + table);
+        }
+
+        for (var i = 0; i < fields.length; i++) {
+            if (!gr.isValidField(fields[i])) {
+                throw new Error(
+                    'Missing field: ' + table + '.' + fields[i]
+                );
+            }
+        }
+    },
+
+    _addUnique: function(list, value) {
+
+        if (value && list.indexOf(value) === -1) {
+            list.push(value);
+        }
+    },
+
+    calculate: function(outageId) {
+
+        // 1. Validate access.
+
+        if (!gs.hasRole('x_snc_outageiq.admin') &&
+            !gs.hasRole('x_snc_outageiq.noc_engineer') &&
+            !gs.hasRole('x_snc_outageiq.noc_lead')) {
+
+            throw new Error('Unauthorized access');
+        }
+
+        // 2. Validate schema.
+
+        this._validate('outage', ['root_element']);
+
+        this._validate('network_element', [
+            'element_id', 'name', 'site',
+            'upstream_element'
+        ]);
+
+        this._validate('site', [
+            'site_code', 'name'
+        ]);
+
+        this._validate('cell', [
+            'cell_id', 'site', 'network_element',
+            'subscriber_count'
+        ]);
+
+        this._validate('circuit', [
+            'circuit_id', 'primary_element',
+            'customer', 'service'
+        ]);
+
+        this._validate('service', [
+            'service_code', 'name', 'site',
+            'customer', 'criticality'
+        ]);
+
+        this._validate('enterprise_customer', [
+            'customer_code', 'name', 'tier'
+        ]);
+
+        // 3. Retrieve outage and failed root.
+
+        var outage = new GlideRecord(
+            this.prefix + 'outage'
+        );
+
+        if (!outageId || !outage.get(outageId)) {
+            throw new Error('Outage not found');
+        }
+
+        var rootId = outage.getValue('root_element');
+
+        var root = new GlideRecord(
+            this.prefix + 'network_element'
+        );
+
+        if (!rootId || !root.get(rootId)) {
+            throw new Error('Root element not found');
+        }
+
+        var elementIds = [rootId];
+        var siteIds = [];
+        var serviceIds = [];
+        var customerIds = [];
+
+        var elements = [];
+        var sites = [];
+        var cells = [];
+        var circuits = [];
+        var services = [];
+        var customers = [];
+
+        var subscriberCount = 0;
+        var criticalServiceAffected = false;
+
+        // 4. Traverse downstream network elements.
+        // The visited list prevents circular traversal.
+
+        for (var i = 0; i < elementIds.length; i++) {
+
+            var element = new GlideRecord(
+                this.prefix + 'network_element'
+            );
+
+            if (!element.get(elementIds[i])) {
+                throw new Error('Network element missing');
+            }
+
+            elements.push({
+                sys_id: element.getUniqueValue(),
+                element_id: element.getValue('element_id'),
+                name: element.getValue('name'),
+                upstream_element:
+                    element.getValue('upstream_element')
+            });
+
+            this._addUnique(
+                siteIds, element.getValue('site')
+            );
+
+            var child = new GlideRecord(
+                this.prefix + 'network_element'
+            );
+
+            child.addQuery(
+                'upstream_element', elementIds[i]
+            );
+
+            child.query();
+
+            while (child.next()) {
+                this._addUnique(
+                    elementIds, child.getUniqueValue()
+                );
+            }
+        }
+
+        // 5. Find affected cells and subscribers.
+
+        var cell = new GlideRecord(
+            this.prefix + 'cell'
+        );
+
+        cell.addQuery(
+            'network_element', 'IN',
+            elementIds.join(',')
+        );
+
+        cell.query();
+
+        while (cell.next()) {
+
+            var raw = cell.getValue('subscriber_count');
+            var count = Number(raw);
+
+            if (raw === null || raw === '' ||
+                !isFinite(count) || count < 0) {
+
+                throw new Error(
+                    'Invalid subscriber count: ' +
+                    cell.getValue('cell_id')
+                );
+            }
+
+            subscriberCount += count;
+
+            this._addUnique(
+                siteIds, cell.getValue('site')
+            );
+
+            cells.push({
+                sys_id: cell.getUniqueValue(),
+                cell_id: cell.getValue('cell_id'),
+                site: cell.getValue('site'),
+                network_element:
+                    cell.getValue('network_element'),
+                subscriber_count: count
+            });
+        }
+
+        // 6. Find affected circuits.
+
+        var circuit = new GlideRecord(
+            this.prefix + 'circuit'
+        );
+
+        circuit.addQuery(
+            'primary_element', 'IN',
+            elementIds.join(',')
+        );
+
+        circuit.query();
+
+        while (circuit.next()) {
+
+            this._addUnique(
+                customerIds, circuit.getValue('customer')
+            );
+
+            this._addUnique(
+                serviceIds, circuit.getValue('service')
+            );
+
+            circuits.push({
+                sys_id: circuit.getUniqueValue(),
+                circuit_id:
+                    circuit.getValue('circuit_id'),
+                customer: circuit.getValue('customer'),
+                service: circuit.getValue('service')
+            });
+        }
+
+        // 7. Find services at affected sites.
+
+        if (siteIds.length > 0) {
+
+            var siteService = new GlideRecord(
+                this.prefix + 'service'
+            );
+
+            siteService.addQuery(
+                'site', 'IN', siteIds.join(',')
+            );
+
+            siteService.query();
+
+            while (siteService.next()) {
+                this._addUnique(
+                    serviceIds,
+                    siteService.getUniqueValue()
+                );
+            }
+        }
+
+        // 8. Retrieve affected services.
+
+        for (var j = 0; j < serviceIds.length; j++) {
+
+            var service = new GlideRecord(
+                this.prefix + 'service'
+            );
+
+            if (!service.get(serviceIds[j])) {
+                throw new Error('Service record missing');
+            }
+
+            var criticality =
+                service.getValue('criticality');
+
+            if (criticality === 'critical') {
+                criticalServiceAffected = true;
+            }
+
+            this._addUnique(
+                customerIds,
+                service.getValue('customer')
+            );
+
+            services.push({
+                sys_id: service.getUniqueValue(),
+                service_code:
+                    service.getValue('service_code'),
+                name: service.getValue('name'),
+                site: service.getValue('site'),
+                customer: service.getValue('customer'),
+                criticality: criticality
+            });
+        }
+
+        // 9. Retrieve affected sites.
+
+        for (var k = 0; k < siteIds.length; k++) {
+
+            var site = new GlideRecord(
+                this.prefix + 'site'
+            );
+
+            if (!site.get(siteIds[k])) {
+                throw new Error('Site record missing');
+            }
+
+            sites.push({
+                sys_id: site.getUniqueValue(),
+                site_code: site.getValue('site_code'),
+                name: site.getValue('name')
+            });
+        }
+
+        // 10. Retrieve unique enterprise customers.
+
+        for (var m = 0; m < customerIds.length; m++) {
+
+            var customer = new GlideRecord(
+                this.prefix + 'enterprise_customer'
+            );
+
+            if (!customer.get(customerIds[m])) {
+                throw new Error('Customer record missing');
+            }
+
+            customers.push({
+                sys_id: customer.getUniqueValue(),
+                customer_code:
+                    customer.getValue('customer_code'),
+                name: customer.getValue('name'),
+                tier: customer.getValue('tier')
+            });
+        }
+
+        // 11. Return structured impact payload.
+
+        return {
+            success: true,
+            outage_sys_id: outage.getUniqueValue(),
+
+            root_element: {
+                sys_id: rootId,
+                element_id: root.getValue('element_id'),
+                name: root.getValue('name')
+            },
+
+            network_element_count: elements.length,
+            site_count: sites.length,
+            cell_count: cells.length,
+            circuit_count: circuits.length,
+            service_count: services.length,
+            customer_count: customers.length,
+            subscriber_count: subscriberCount,
+
+            critical_service_affected:
+                criticalServiceAffected,
+
+            network_elements: elements,
+            sites: sites,
+            cells: cells,
+            circuits: circuits,
+            services: services,
+            customers: customers
+        };
+    },
+
+    type: 'BlastRadiusService'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 18:04:49</sys_created_on>
+        <sys_id>96e9ad70310d53107f444b7b8390d346</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BlastRadiusService</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_script_include_96e9ad70310d53107f444b7b8390d346</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 18:04:49</sys_updated_on>
+    </sys_script_include>
+</record_update>

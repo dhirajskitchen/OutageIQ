@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_outageiq.SLAAssessmentService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Calculates projected SLA exposure, actual breach and contractual service credits.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>SLAAssessmentService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var SLAAssessmentService = Class.create();
+
+SLAAssessmentService.prototype = {
+
+    initialize: function() {},
+
+    _number: function(value, name) {
+
+        if (value === null ||
+            value === undefined ||
+            value === '') {
+
+            throw new Error('Missing value: ' + name);
+        }
+
+        var n = Number(value);
+
+        if (!isFinite(n) || n < 0) {
+            throw new Error('Invalid value: ' + name);
+        }
+
+        return n;
+    },
+
+    _durationHours: function(start, end) {
+
+        if (!start || !end) {
+            throw new Error('Start and end required');
+        }
+
+        var startTime = new GlideDateTime(start);
+        var endTime = new GlideDateTime(end);
+
+        if (!startTime.isValid() ||
+            !endTime.isValid()) {
+
+            throw new Error('Invalid date/time');
+        }
+
+        var milliseconds =
+            endTime.getNumericValue() -
+            startTime.getNumericValue();
+
+        if (milliseconds < 0) {
+            throw new Error(
+                'End time cannot precede start time'
+            );
+        }
+
+        return milliseconds / 3600000;
+    },
+
+    calculate: function(contract, projectedHours,
+                        actualHours) {
+
+        if (!contract) {
+            throw new Error('Contract required');
+        }
+
+        // 1. Validate contract values.
+
+        var target = this._number(
+            contract.target_hours,
+            'target_hours'
+        );
+
+        var rate = this._number(
+            contract.credit_rate_percent,
+            'credit_rate_percent'
+        );
+
+        var cap = this._number(
+            contract.credit_cap_percent,
+            'credit_cap_percent'
+        );
+
+        var monthlyCharge = this._number(
+            contract.monthly_recurring_charge,
+            'monthly_recurring_charge'
+        );
+
+        if (target <= 0 || rate > 100 || cap > 100) {
+            throw new Error('Invalid SLA contract');
+        }
+
+        // 2. Projected duration and risk.
+
+        var projected = null;
+        var atRisk = null;
+
+        if (projectedHours !== null &&
+            projectedHours !== undefined) {
+
+            projected = this._number(
+                projectedHours,
+                'projected_duration'
+            );
+
+            atRisk = projected > target;
+        }
+
+        // 3. Actual duration and breach.
+
+        var actual = null;
+        var breach = null;
+        var creditHours = null;
+        var creditPercent = null;
+        var creditAmount = null;
+
+        if (actualHours !== null &&
+            actualHours !== undefined) {
+
+            actual = this._number(
+                actualHours,
+                'actual_duration'
+            );
+
+            breach = actual > target;
+
+            // 4. Round excess duration up to
+            // the next started hour.
+
+            var excessHours = Math.max(
+                0, actual - target
+            );
+
+            creditHours = Math.ceil(excessHours);
+
+            // 5. Apply contractual credit cap.
+
+            creditPercent = Math.min(
+                creditHours * rate,
+                cap
+            );
+
+            // 6. Calculate final service credit.
+
+            creditAmount = Math.round(
+                monthlyCharge *
+                creditPercent / 100 * 100
+            ) / 100;
+        }
+
+        // 7. Return structured SLA result.
+
+        return {
+            success: true,
+            customer: contract.customer,
+            target_hours: target,
+
+            projected_duration:
+                projected === null ? null :
+                Math.round(projected * 10000) / 10000,
+
+            actual_duration:
+                actual === null ? null :
+                Math.round(actual * 10000) / 10000,
+
+            at_risk: atRisk,
+            breach: breach,
+
+            credit_hours: creditHours,
+            credit_percent: creditPercent,
+            credit_amount: creditAmount,
+
+            currency: 'INR'
+        };
+    },
+
+    calculateFromTimes: function(
+        contract, startTime, etrTime, actualTime
+    ) {
+
+        var projected = etrTime ?
+            this._durationHours(startTime, etrTime) :
+            null;
+
+        var actual = actualTime ?
+            this._durationHours(startTime, actualTime) :
+            null;
+
+        return this.calculate(
+            contract, projected, actual
+        );
+    },
+
+assessOutage: function(outageId) {
+
+    // 1. Validate access.
+
+    if (!gs.hasRole('x_snc_outageiq.admin') &&
+        !gs.hasRole('x_snc_outageiq.noc_engineer') &&
+        !gs.hasRole('x_snc_outageiq.noc_lead')) {
+
+        throw new Error('Unauthorized access');
+    }
+
+    var prefix = 'x_snc_outageiq_';
+
+    // 2. Retrieve the Outage.
+
+    var outage = new GlideRecord(prefix + 'outage');
+
+    if (!outageId || !outage.get(outageId)) {
+        throw new Error('Outage not found');
+    }
+
+    var start = outage.getValue('start_time');
+    var etr = outage.getValue('etr_point');
+    var actual = outage.getValue('actual_restore_time');
+
+    if (!start) {
+        throw new Error('Outage start time missing');
+    }
+
+    // Do not calculate final credits before verification.
+
+    if (outage.getValue('status') !== 'resolved' ||
+        outage.getValue('alarms_cleared') !== '1' ||
+        outage.getValue('service_test_passed') !== '1') {
+
+        actual = null;
+    }
+
+    var startDate = new GlideDateTime(start);
+    var effectiveDate = startDate.getLocalDate().getValue();
+
+    // 3. Retrieve affected enterprise customers.
+
+    var blast = new BlastRadiusService();
+    var impact = blast.calculate(outageId);
+
+    var results = [];
+    var pending = [];
+
+    // 4. Calculate SLA for each affected customer.
+
+    for (var i = 0; i < impact.customers.length; i++) {
+
+        var customerId = impact.customers[i].sys_id;
+
+        var customer = new GlideRecord(
+            prefix + 'enterprise_customer'
+        );
+
+        if (!customer.get(customerId)) {
+            throw new Error('Customer not found');
+        }
+
+        // 5. Find applicable SLA Contract.
+
+        var contract = new GlideRecord(
+            prefix + 'sla_contract'
+        );
+
+        contract.addQuery('customer', customerId);
+
+        contract.addQuery(
+            'effective_from', '<=', effectiveDate
+        );
+
+        var condition = contract.addQuery(
+            'effective_to', '>=', effectiveDate
+        );
+
+        condition.addOrCondition(
+            'effective_to', 'ISEMPTY'
+        );
+
+        contract.setLimit(2);
+        contract.query();
+
+        if (!contract.next()) {
+            throw new Error(
+                'No applicable SLA contract for ' +
+                customer.getValue('name')
+            );
+        }
+
+        var contractId = contract.getUniqueValue();
+
+        var contractData = {
+            customer: customer.getValue('name'),
+
+            target_hours:
+                contract.getValue('target_hours'),
+
+            credit_rate_percent:
+                contract.getValue('credit_rate_percent'),
+
+            credit_cap_percent:
+                contract.getValue('credit_cap_percent'),
+
+            monthly_recurring_charge:
+                customer.getValue(
+                    'monthly_recurring_charge'
+                )
+        };
+
+        if (contract.next()) {
+            throw new Error(
+                'Overlapping SLA contracts for ' +
+                customer.getValue('name')
+            );
+        }
+
+        // 6. Calculate projected and actual SLA.
+
+        var result = this.calculateFromTimes(
+            contractData,
+            start,
+            etr,
+            actual
+        );
+
+        result.customer_sys_id = customerId;
+        result.contract_sys_id = contractId;
+        result.tier = customer.getValue('tier');
+
+        // 7. Check for an existing assessment.
+
+        var assessment = new GlideRecord(
+            prefix + 'sla_assessment'
+        );
+
+        assessment.addQuery('outage', outageId);
+        assessment.addQuery('contract', contractId);
+        assessment.setLimit(2);
+        assessment.query();
+
+        var assessmentId = '';
+
+        if (assessment.next()) {
+
+            assessmentId = assessment.getUniqueValue();
+
+            if (assessment.next()) {
+                throw new Error(
+                    'Duplicate SLA assessments found'
+                );
+            }
+        }
+
+        pending.push({
+            assessment_id: assessmentId,
+            result: result
+        });
+    }
+
+    // 8. Persist validated calculations.
+
+    var createdCount = 0;
+    var updatedCount = 0;
+
+    for (var j = 0; j < pending.length; j++) {
+
+        var item = pending[j];
+        var data = item.result;
+
+        var record = new GlideRecord(
+            prefix + 'sla_assessment'
+        );
+
+        var exists = false;
+
+        if (item.assessment_id) {
+
+            exists = record.get(item.assessment_id);
+
+            if (!exists) {
+                throw new Error('Assessment disappeared');
+            }
+
+        } else {
+
+            record.initialize();
+
+            record.setValue('outage', outageId);
+
+            record.setValue(
+                'contract', data.contract_sys_id
+            );
+        }
+
+        record.setValue(
+            'projected_duration',
+            data.projected_duration === null ?
+            '' : data.projected_duration
+        );
+
+        record.setValue(
+            'actual_duration',
+            data.actual_duration === null ?
+            '' : data.actual_duration
+        );
+
+        record.setValue(
+            'at_risk', data.at_risk === true
+        );
+
+        record.setValue(
+            'breach', data.breach === true
+        );
+
+        record.setValue(
+            'credit_hours',
+            data.credit_hours === null ?
+            '' : data.credit_hours
+        );
+
+        record.setValue(
+            'credit_amount',
+            data.credit_amount === null ?
+            '' : data.credit_amount
+        );
+
+        record.setValue(
+            'calculation_timestamp',
+            new GlideDateTime().getValue()
+        );
+
+        var savedId;
+
+        if (exists) {
+
+            savedId = record.update();
+            updatedCount++;
+
+        } else {
+
+            savedId = record.insert();
+            createdCount++;
+        }
+
+        if (!savedId) {
+            throw new Error('Assessment save failed');
+        }
+
+        data.assessment_sys_id = String(savedId);
+        data.saved = true;
+
+        results.push(data);
+    }
+
+    // 9. Return assessment results.
+
+    return {
+        success: true,
+        outage_sys_id: outageId,
+
+        projected_duration_available: !!etr,
+        actual_duration_available: !!actual,
+
+        customer_count: results.length,
+
+        created: createdCount,
+        updated: updatedCount,
+
+        assessments: results
+    };
+},
+
+    type: 'SLAAssessmentService'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 18:12:25</sys_created_on>
+        <sys_id>fa9b6174310d53107f444b7b8390d312</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>SLAAssessmentService</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_script_include_fa9b6174310d53107f444b7b8390d312</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 18:15:28</sys_updated_on>
+    </sys_script_include>
+</record_update>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl/>
+        <http_method>POST</http_method>
+        <name>Transition task</name>
+        <operation_script><![CDATA[(function process(request, response) {
+  var id = request.pathParams.taskId;
+  var toState = request.body && request.body.data ? request.body.data.to_state : '';
+  if (!/^[0-9a-f]{32}$/i.test(id) || !toState) {
+    response.setStatus(400);
+    response.setBody({ ok: false, code: 'bad_request', message: 'Task id and to_state are required.' });
+    return;
+  }
+  var result = new OutageTaskService().transitionTask(id, toState);
+  var status = result.ok ? 200 :
+               result.code === 'not_found' ? 404 :
+               result.code === 'not_permitted' ? 403 : 409;
+  response.setStatus(status);
+  response.setBody(result);
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_snc_outageiq/outageiq/task/{taskId}/transition</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/task/{taskId}/transition</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description/>
+        <support_trailing_slash>false</support_trailing_slash>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 13:40:22</sys_created_on>
+        <sys_id>54b3d14e990153107f44b2826da1263a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Transition task</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_ws_operation_54b3d14e990153107f44b2826da1263a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 13:40:22</sys_updated_on>
+        <web_service_definition display_value="OutageIQ API">87201d46990153107f44b2826da12660</web_service_definition>
+        <web_service_version/>
+    </sys_ws_operation>
+</record_update>

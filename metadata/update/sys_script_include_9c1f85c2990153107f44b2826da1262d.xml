@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_outageiq.OutageTaskService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>OutageTaskService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var OutageTaskService = Class.create();
+OutageTaskService.prototype = {
+  initialize: function () {},
+
+  TABLE: 'x_snc_outageiq_recovery_task',
+
+  // allowed moves: from -> [to, ...]
+  TRANSITIONS: {
+    assigned: ['accepted'],
+    accepted: ['in_progress'],
+    in_progress: ['blocked', 'completed'],
+    blocked: ['in_progress']
+  },
+
+  _shape: function (gr) {
+    return {
+      sys_id: gr.getUniqueValue(),
+      number: gr.getValue('number') || '',
+      option: gr.getDisplayValue('option') || '',
+      assignment_group: gr.getDisplayValue('assignment_group') || '',
+      assigned_to: gr.getDisplayValue('assigned_to') || '',
+      site: gr.getDisplayValue('site') || '',
+      required_skill: gr.getValue('required_skill') || '',
+      task_state: gr.getValue('task_state') || '',
+      completed_at: gr.getValue('completed_at') ? gr.getDisplayValue('completed_at') : ''
+    };
+  },
+
+  getTask: function (outageId) {
+    var gr = new GlideRecordSecure(this.TABLE);
+    gr.addQuery('outage', outageId);
+    gr.orderByDesc('sys_created_on');
+    gr.setLimit(1);
+    gr.query();
+    if (!gr.next()) return { found: false };
+    return { found: true, task: this._shape(gr) };
+  },
+
+  transitionTask: function (taskId, toState) {
+    var gr = new GlideRecordSecure(this.TABLE);
+    if (!gr.get(taskId)) {
+      return { ok: false, code: 'not_found', message: 'Task not found or you have no access.' };
+    }
+    var from = gr.getValue('task_state');
+    var allowed = this.TRANSITIONS[from] || [];
+    if (allowed.indexOf(toState) === -1) {
+      return { ok: false, code: 'invalid_transition', message: 'Cannot move a task from ' + from + ' to ' + toState + '.' };
+    }
+    if (!gr.canWrite()) {
+      return { ok: false, code: 'not_permitted', message: 'Only the assigned field engineer can update this task.' };
+    }
+
+    gr.setValue('task_state', toState);
+    if (toState === 'completed') {
+      gr.setValue('completed_at', new GlideDateTime().getValue());
+    }
+    gr.setValue('work_notes', 'Task state changed from ' + from + ' to ' + toState + '.');
+    var saved = gr.update();
+    if (!saved) {
+      return { ok: false, code: 'not_permitted', message: 'The update was not saved. Check your access.' };
+    }
+
+    // OPTIONAL: remove this call if Vijay's flow already syncs Outage status.
+    this._syncOutage(gr.getValue('outage'), toState);
+
+    return { ok: true, task: this._shape(gr) };
+  },
+
+  // Moves the Outage status forward only. Never sets resolved.
+  _syncOutage: function (outageId, toState) {
+    var map = { in_progress: 'recovery_in_progress', completed: 'pending_verification' };
+    var target = map[toState];
+    if (!target) return;
+    var o = new GlideRecord('x_snc_outageiq_outage');
+    if (!o.get(outageId)) return;
+    var cur = o.getValue('status');
+    if (cur !== 'approved' && cur !== 'recovery_in_progress') return;
+    o.setValue('status', target);
+    o.update();
+  },
+
+  type: 'OutageTaskService'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 13:20:25</sys_created_on>
+        <sys_id>9c1f85c2990153107f44b2826da1262d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>OutageTaskService</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_script_include_9c1f85c2990153107f44b2826da1262d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 13:20:25</sys_updated_on>
+    </sys_script_include>
+</record_update>

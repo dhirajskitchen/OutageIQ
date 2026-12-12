@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>false</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>labelCacheCleanUpExecuted=true</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <compiler_build/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Manages NOC Lead approval of the selected recovery option before allowing recovery execution.</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>outageiq__approval_gated_recovery</internal_name>
+        <label_cache>[{"name":"Updated_1.current.selected_option","label":"Trigger - Record Updated➛Outage Record➛Selected Option","reference":"x_snc_outageiq_recovery_option","reference_display":"Selected Option","type":"reference","base_type":"reference","parent_table_name":"x_snc_outageiq_outage","column_name":"selected_option","choices":[{"label":null,"value":null,"order":0}],"usedInstances":{"f6ef1efd-6bd4-4d04-bb7b-4d64b12ab5d8":["record"]},"attributes":null},{"name":"Updated_1.current","label":"Trigger - Record Updated➛Outage Record","reference":"x_snc_outageiq_outage","reference_display":"Outage","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":[{"label":null,"value":null,"order":0.0}],"usedInstances":{"bbe8301f-0f6f-49f4-a99e-7c62f9159ab8":["record"],"6127d2ec-c270-4132-a5fb-11cb335b96d4":["record"],"1ca030db-8460-42fc-9a8a-78d19366cc45":["record"]},"attributes":{"":""}},{"name":"1ca030db-8460-42fc-9a8a-78d19366cc45.approval_state","label":"1➛Approval State","reference":null,"reference_display":"Approval State","type":"choice","base_type":"choice","parent_table_name":null,"column_name":null,"choices":[{"label":null,"value":null,"order":0.0}],"usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"{{static.87c16e36e13053107f44a0ea1d8b0f2f}}","label":"NOC Leads","reference":"sys_user_group","reference_display":null,"type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":[{"label":null,"value":null,"order":0.0}],"usedInstances":{"1ca030db-8460-42fc-9a8a-78d19366cc45":["approval_conditions"]},"attributes":null}]</label_cache>
+        <latest_snapshot/>
+        <master_snapshot/>
+        <master_snapshot_digest/>
+        <name>OutageIQ - Approval Gated Recovery</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>draft</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:39:17</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>2833bcbde98113107f44fd2868ed8114</sys_id>
+        <sys_mod_count>23</sys_mod_count>
+        <sys_name>OutageIQ - Approval Gated Recovery</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_hub_flow_2833bcbde98113107f44fd2868ed8114</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 18:18:39</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>02e90d75e9c913107f44fd2868ed816c</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=2833bcbde98113107f44fd2868ed8114"/>
+    <sys_variable_value action="delete_multiple" query="document_key=2833bcbde98113107f44fd2868ed8114"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=2833bcbde98113107f44fd2868ed8114"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=2833bcbde98113107f44fd2868ed8114^sys_idNOT IN6433b831e9c113107f44fd2868ed81da"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>2833bcbde98113107f44fd2868ed8114</id>
+        <name>OutageIQ - Approval Gated Recovery</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:39:17</sys_created_on>
+        <sys_id>6433b831e9c113107f44fd2868ed81da</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 16:39:17</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=6433b831e9c113107f44fd2868ed81da"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=2833bcbde98113107f44fd2868ed8114^sys_idNOT IN1a537871e9c113107f44fd2868ed812d,21533871e9c113107f44fd2868ed812a,da537871e9c113107f44fd2868ed8122"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,co_type_name=FDCollection,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="OutageIQ - Approval Gated Recovery">2833bcbde98113107f44fd2868ed8114</model>
+        <model_id>2833bcbde98113107f44fd2868ed8114</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_2833bcbde98113107f44fd2868ed8114</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:39:57</sys_created_on>
+        <sys_id>1a537871e9c113107f44fd2868ed812d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 16:39:57</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=1a537871e9c113107f44fd2868ed812d"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="OutageIQ - Approval Gated Recovery">2833bcbde98113107f44fd2868ed8114</model>
+        <model_id>2833bcbde98113107f44fd2868ed8114</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_2833bcbde98113107f44fd2868ed8114</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:39:53</sys_created_on>
+        <sys_id>21533871e9c113107f44fd2868ed812a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 16:39:53</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=21533871e9c113107f44fd2868ed812a"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="OutageIQ - Approval Gated Recovery">2833bcbde98113107f44fd2868ed8114</model>
+        <model_id>2833bcbde98113107f44fd2868ed8114</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_2833bcbde98113107f44fd2868ed8114</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:39:56</sys_created_on>
+        <sys_id>da537871e9c113107f44fd2868ed8122</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 16:39:56</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=da537871e9c113107f44fd2868ed8122"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=2833bcbde98113107f44fd2868ed8114"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=2833bcbde98113107f44fd2868ed8114"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=2833bcbde98113107f44fd2868ed8114^sys_idNOT INf453f831e9c113107f44fd2868ed81d6"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="OutageIQ - Approval Gated Recovery">2833bcbde98113107f44fd2868ed8114</flow>
+        <generation_source/>
+        <name>Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:39:50</sys_created_on>
+        <sys_id>f453f831e9c113107f44fd2868ed81d6</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 16:44:28</sys_updated_on>
+        <trigger_definition display_value="Updated">bb695e60c31322002841b63b12d3aea5</trigger_definition>
+        <trigger_inputs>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</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=2833bcbde98113107f44fd2868ed8114^sys_idNOT IN3984f875e98113107f44fd2868ed81b9,0896b475e90513107f44fd2868ed81bc,d60df43de98513107f44fd2868ed8115,2e894175e9c913107f44fd2868ed81bf"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Ask For Approval">f8f2e9920b10030085c083eb37673abd</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="OutageIQ - Approval Gated Recovery">2833bcbde98113107f44fd2868ed8114</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:45:06</sys_created_on>
+        <sys_id>3984f875e98113107f44fd2868ed81b9</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 16:52:17</sys_updated_on>
+        <ui_id>1ca030db-8460-42fc-9a8a-78d19366cc45</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Y32/aOhj9V1CeKXMICaFv1VCvdnXvKrXdXqoqcuwvxZNJUv/oyhD/++zEIRm0DEZ3tV71BeHvs53j43Nif7lZeox6px6MoiA0P+MsQP7QRzFEcUwmCJM4isJR4PW9HM/B9MRlKYoHzBMBWBa5SZiGtpkzl+kJuNdMAO1lheipGfQkcCDKBASQ4gHEoleUilWDKZMlx4vPx8xBZoxTAbl3enPb90osDFIFwjtdbqT2XSrHKfAumstmrc+SoBalTUglWH7n2v+4aa6aYCGohTXse/CoIKdg8GSYS+h7c5xTrAqxWEfM1PQi521gxnJlZvNs50fJvpnn+RGyHTMwSyRQJ9fNxHFbh7MpVtgg0URp4bqSWcEIyJocChnWXL3vxuoOFzXR1RCFU96MLrie5x9rRrz1BM1WmoiWBgSUdqUWultHdjUrvl42KM9ZXpHikrwgmK9bWBnqUq0snqWn2fVTrBphzM38ydzsiokkdmtYNaeBOB/ccdMYZLz4arBIdpcPMLHrGRi+8eDcxKdV+DMWzC7uXzONGdx3j+tuqmafcnav4YPVUTRMowmK6QnNUHoyioPwBBNAJxD5IYQ0IqEfeKu+JxfyPcdStkSZHUrutV1mTZsjKKk5tkOIYKU6MzAfwHGx6junIj8bwmQyRKmPUIBQHBIUB5AG42gcYBo/IdKMAacdo64TUmEF2ybcyh9msD0Qbhns3EF8DrqzV9VMqk4/Wqwa3/tYJ17cZjFCr8ln5uHH2Oz3+OlwJ9QU/MQOZKfYoHNwfSm0yHe5YcZkpYzn/dD2OMwRe4BsHPF3jXLTEJvgf8UPwZsf/v9+GMe7pEZQKyl7jxJdIyyXn0qDGWjiD4gWhia1Wm274WD17wGpUf9lg2kTo9M7LYiu9oLRDcFPXab3YdoqHu1WfK2LfQQfDN/k/kfKnYS7tJVNWilRbUiqrzMPLXXHanuP5zfanmroTWsA25Ca8oHMgGpehxPFtt7rV65DNdO7a9Z9v4cv9n4fvaa3+/FVRdIc8FZ1xjy/raZ4+WpgtFN/0BHb+hJDipwyC1Zu1e4gz/LFXzfLpb34MzKIx8SPIIjAD1AY+GicjUYYAfZpnKJsmK1WtxfiEr6Ywvzwkc8V//81iMMMvwfh68PM+FT+bAOc8dsPCm5Q1/TtZwiXdIYfvdTx9sruc8c6/rWYOyU7L06k1VbNZmvnx0TmJCm0wnfA7t2fbcNdNPHDPLAHrsYD1w7YBk6n+qr5VPlSDdsoX/wDj7da/k+q/U3rf4zWb78D+bYgAoIWAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=3984f875e98113107f44fd2868ed81b9"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="OutageIQ - Approval Gated Recovery">2833bcbde98113107f44fd2868ed8114</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>1f7ecd3f-676a-4efa-ab95-52cd4c3503cc</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:53:59</sys_created_on>
+        <sys_id>0896b475e90513107f44fd2868ed81bc</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 16:54:56</sys_updated_on>
+        <ui_id>bbe8301f-0f6f-49f4-a99e-7c62f9159ab8</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1TXW/aMBT9K8jPKEoIRS1vUxHSpK5IbcdL10WOfQOWHCf1B4Uh/vtuEidQ2lV06sMqjSd8ru/1OSf33G+J4GRMhsDD6CIasTiK40EYDs6HUTqK02jAYwoQkT5RNAe8qYEVmuN5RaWrgO32e8mpBZ5EAXNag7K7Hda5MKWkm7m/hghbCsmxTsb3D31SUo0TLWgy3h6VTqUkaQoSr960nI452k1ZnXnBXI68EtGCV75z4iu9rxOsYFNFJwr7BNYWFAckklFpoE9yqlBloTdkbLVDQAPlMyU33Y2lULYRmtO1Eb/w5WFY3csAlTFvQndMvEENnE2opbc4mVmnO78KwcA0nnDIqJP28hBrLsxKKwrVtFiayra7kC5X140jpBtw8D2cQRJQVjor5o2s7HZZPN20JKdC1ZZ4ibJgVHYnaq0WqbMVnS0BCbXHOS1LoRZJqYuVqJuRSh4sJB6CTBZP+KYRCxVQVvEO0FUaTBGf1PCcalGJ+IZjsHnXJ2ZjLiU1Zi8FPUweXcWkEeYlJLULtQVJvQlVM9OitF/wqRV44ru+X/pw8OaGwX6h6l03B0uP5FAelYmxuPo/XBjGvMGA/6wwZ56DLwPxNyPel6AT9LUJmgqQ3Lwi2CfIQo7cLSSNAc9DdOeLvbkvdjn6sCBFo7D+/Y/Tvxun9OytdWMX++06mLmP1DoxiiWFs3QB4tH/eRmbWYu/LwsnkGuzcFd/9NfJtnE4xq4Oe3vXTcHH4OzDUnD+mfbfy/j0AfjT2j/8Bn6Bunk8CQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=0896b475e90513107f44fd2868ed81bc"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="OutageIQ - Approval Gated Recovery">2833bcbde98113107f44fd2868ed8114</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id>f957ff38-59f5-41ad-b477-fcbd8e8203c8</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 17:22:16</sys_created_on>
+        <sys_id>d60df43de98513107f44fd2868ed8115</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 18:16:54</sys_updated_on>
+        <ui_id>6127d2ec-c270-4132-a5fb-11cb335b96d4</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1TXU/bMBT9K8jPUZQ0pYK+TVSVJjEqAesLg8ixb1tPzgf+KO2q/vddJ05aCkNl4mFI61N9ru/1OTfn3G2I4GRI+sCj+DwesCROkl4U9c76cTZIsrjHEwoQk4AUNAe8qYCViuN5SaV1wGbzveLUAE/jkFmloDDbLda50JWk66m/hghbCMmxToZ39wGpqMKJBhQZbg5Kx1KSNAOJV69bTocczbpyZ14ymyOvVLTgpe8c+crJ1xFWsMnRiaOAwMpAwQGJzKjUEJCcFqiyVGsyNMoioIDySSHX3Y2FKEwjNKcrLX7hy/3I3ZsBKmN+Cd0x9Qtq4NmIGnqDk5mxqttXKRjoZiccZtRKc7GPNRcmlRFl0bQYmsm2u5Q2L66ajZBuwN73sBpJQOV0OuaNrNnNony6bkmORVGvxEuUJaOyO1FjlMiscXQ2BCTUO85pVYlinlaqXIq6Gank4VziIZzJ8gnf1GJehJQ53iFulYZjxEc1PKVKOBHfcAw2bwOi1/pCUq13UnCH6aN1TBphXkJab6FeQVo7wTUzJSrzBZ9agie+Dbzpo96bDoOdoWqv6z3TIzmUR2WqDVr/h42iBO37Exjm4MFhVj8HXwbib0a8L0FH6GsTNBYguX5FsE+QgRy5G0ibBTwP0a0vnkx9scvRhwUpHkT173+c/t04Zadv2Y2d79y1N3MXqVWqC5aW1tA5iEf/52VsJi3+viwcQa7Nwm390V8n28bhELvc7z25ago+BqcfloKzz+R/L+PTB+BPtr//DX2kFHs8CQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d60df43de98513107f44fd2868ed8115"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="OutageIQ - Approval Gated Recovery">2833bcbde98113107f44fd2868ed8114</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>1f7ecd3f-676a-4efa-ab95-52cd4c3503cc</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 18:16:54</sys_created_on>
+        <sys_id>2e894175e9c913107f44fd2868ed81bf</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 18:18:29</sys_updated_on>
+        <ui_id>f6ef1efd-6bd4-4d04-bb7b-4d64b12ab5d8</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2VTWvjMBCG/0rQ2Rg7TkOb29IQWOg20HRz6RYjS+NEIH9UktN4Q/77jmzZSdNuSaGHLWxumg/pfSfz4IcdEZxMyAh4EF6FYxaFUTQMguHlKEzGURIOeUQBQuKRnGaAlQpYoTieN1RWNrDb/Sw5NcDj0GeVUpAbX4MEZkNFaUSR7/dYz4UuJa2Xrg0jbC0kx3oyeXj0SEkVvmBAkcnuJHWuREkTkFh612k81Wzq0p55waoMdcaiC964zqnLDL5PMYNNVk4YeAS2BnIOKCSlUoNHMpqj60LVZGJUhQEFlM9zWfcVa5Gb1mhGt1r8xpdHga1LAZ0xN4T+GLsBteF0Sg1d4M3MVKqfVyEY6HYmHFJaSXN9HGsL5s3M2xZDE9l1F7LK8tt2IqS/4Oj/qDSKgNL6tMpbW+liXTzfdSJnIm9G4izKglHZn6gxSiSVsXJ2BFegmXFGy1Lkq7hUxUY0zSgl81cSD34qi2d8U4tV7lNmdfs4VerPMD5twkuqhDXxA6/B5r1HdK2vJdX6YAVnGD9VVklrzFmImyk0I4ibTbDNTInSfMOnNuCE7z0HQTB8d8PgsFDN7usjCOyGZWgXxaOHWBsE4lcVBBFH2Wgc+GsCzur5GCNnOOgYmQmQXL9hyTFiIEOxBuLW4ktM7l1ysHTJnpRPQyUcB83vPzD/LjDJxXvrxq4O23V05wGabaxzFheVoSsQT7HlYQOqdh+N18As3FdlMO8KPkbHGXI7Ou6bNXhbfgfIaezmuHdw2yYcGBefxsXlVyLC2fjySPwNhMc/ctGnAEAJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=2e894175e9c913107f44fd2868ed81bf"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=2833bcbde98113107f44fd2868ed8114"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=2833bcbde98113107f44fd2868ed8114^sys_idNOT IN1c59fc35e94513107f44fd2868ed81b2,c336fcb1e90513107f44fd2868ed81b9"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">5459fc35e94513107f44fd2868ed81b2</block>
+        <comment/>
+        <connected_to>1f7ecd3f-676a-4efa-ab95-52cd4c3503cc</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="OutageIQ - Approval Gated Recovery">2833bcbde98113107f44fd2868ed8114</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else If">666e5545c3e232002841b63b12d3ae99</logic_definition>
+        <order>5</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 17:06:01</sys_created_on>
+        <sys_id>1c59fc35e94513107f44fd2868ed81b2</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 18:16:54</sys_updated_on>
+        <ui_id>f957ff38-59f5-41ad-b477-fcbd8e8203c8</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXW/aMBT9K5WfQ5QPYMBbRVVp0rZKtOrLVkU3tgPenDizHWgW8d93nQ9AFdWYxuPe8PG91+cc7oGGqMqWlTVP6tYYsS7I4uuLR0ThMPzcEMHIgmQBZOGchjSOpnEUBNFsHKbTOA0jFgOHkHikgJxjJVUFE1aoAqEtyMphTRNSCOKApaPZeBqMxlFGR3OYwejDjIXzeDqldDzxoSy1wp7EWLB8v/9WBUHMNP/OqeUM5zFhSgn185XH0o2QeO6ll6BRieWaLJo3V5daISHlEkuXJ16cscfWpYOM1aJY9+dPfevjACrNHJUo8Ah/tbxgSHmRgTTcIzkUDKzSNVlYXSGgObCHQtaHio0oLE4jrvbViF/cTQoCV5lx1EV5d3s4Jr3HHZzdgQWkUlFb6b6UbpSg3HSOMJ5BJe3yFOsKHspWZdtiIZVDt5JVXnzpzCCHAcNXikhlkAQvnVLHvReSPW7UbjWwvBdF60p/KRUFeTiBRe/Syjo+DeGS5zgoyXEN0NHE7YJom5FL7q8lHvxMqh0+6vbfB+qI+2gs+PeI37XwM2jhVHzGMdiMu2ASQ7UoB23t42TvEVObpQRjjhrR3ORn5Rh2inttSWePa2kH3eLDW97L2HuXJS86s1pJCxzjt+JUbbmub1bvRulcyVVjEZ2LxU237e8r+JuEhH9ISI9cFJHJ5H9C/jkhjmYKRtCk/TfBce5H6ooReXEr3j16MJsKg9yeHPZx+A9zFzVulKCn0E7pH07VEdv/BrCeqeQNBwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">4736fcb1e90513107f44fd2868ed81b8</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="OutageIQ - Approval Gated Recovery">2833bcbde98113107f44fd2868ed8114</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:52:33</sys_created_on>
+        <sys_id>c336fcb1e90513107f44fd2868ed81b9</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 18:16:54</sys_updated_on>
+        <ui_id>1f7ecd3f-676a-4efa-ab95-52cd4c3503cc</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8lYBnWdDDUm3fDAcBCrQNkAS5tIGwIimbKCWqJBVHNfzvXephG62DOmiOvYnD3eXMcFfcEdXYurHmQS2NEeuKLL4+eURUDsPvHRGMLMgckiIJg4TGURpHQRDNpmGexnkYsRj4NCUeqaDkGElVxYQVqkLoGWTjsN0upBDEAcsns2kaTKZRQSdzmMHkw4yF8zhNKZ0mPtS1VpiTGQuW7/ffmiCIWY9yhvWYMLWE9vGdy9KNkEzzQXoNGpVYrsli99vWpVZIyLnE0NWJF2fssW3tIGO1qNbD+tOQej+CSjNHJQo8wl8srxhSXhQgDfdICRUDq3RLFlY3CGgO7LaS7SFiIyqL1YiLfTHiJ3eVgsBFFhx1Ud7vHpbZ4HEPF9dgAak01DZ6CKUbJSg3vSOMF9BIuzrF+oDbulPZpVjI5ZitZFNWX3ozyKHAeKWINAZJ8NopddwHIcX9Rm3vRpY3oupcGTaloiAPK7DoXd5Yx2dHuOQlFspKvHB0NHO3Lrpk5FL6a4kLv5Bqi4e6/veBOuI+Ggv+DeLXHfwIWjgVn7EMJmMvmMxQLepRW3c42XvEtGYlwZijRjQ3+9E4hr3iQVvW2+NSukJLPPiZDzL23jB5RQBFOKfh+XaD+ExrZR1wHL87TrHTdXu1fHWUzoW8bSwu4PnHWFz13f66grdMSPiXCRmQi0YkSf5PyD9PiKOZgxE0614TLOd+Uu84Ik+uxftDD2ZTYZDbg8M+jm+Y22ixowQ9hbZKf3eqjtj+F5iLZUgNBwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=2833bcbde98113107f44fd2868ed8114"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=2833bcbde98113107f44fd2868ed8114"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_2833bcbde98113107f44fd2868ed8114</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:39:56</sys_created_on>
+        <sys_id>16537871e9c113107f44fd2868ed8111</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 16:39:56</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_2833bcbde98113107f44fd2868ed8114</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:39:56</sys_created_on>
+        <sys_id>52537871e9c113107f44fd2868ed8129</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 16:39:56</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_2833bcbde98113107f44fd2868ed8114</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 16:39:57</sys_created_on>
+        <sys_id>d2537871e9c113107f44fd2868ed8141</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 16:39:57</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_2833bcbde98113107f44fd2868ed8114"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_2833bcbde98113107f44fd2868ed8114"/>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=2833bcbde98113107f44fd2868ed8114"/>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=2833bcbde98113107f44fd2868ed8114"/>
+</record_update>

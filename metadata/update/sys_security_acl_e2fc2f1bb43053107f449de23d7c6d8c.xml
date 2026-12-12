@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl">
+    <sys_security_acl action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <admin_overrides>true</admin_overrides>
+        <advanced>false</advanced>
+        <applies_to/>
+        <condition/>
+        <controlled_by_refs/>
+        <decision_type>allow</decision_type>
+        <description>Default allow ACL auto-created for auth_server_connection with restricted mode disabled</description>
+        <local_or_existing>Existing</local_or_existing>
+        <name>x_snc_outageiq_dhiraj_claude</name>
+        <operation display_value="execute">execute</operation>
+        <script/>
+        <security_attribute display_value="UserIsAuthenticated">239bdf0c47d23110ba46ff58936d4330</security_attribute>
+        <sys_class_name>sys_security_acl</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 11:46:09</sys_created_on>
+        <sys_id>e2fc2f1bb43053107f449de23d7c6d8c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_outageiq_dhiraj_claude</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_security_acl_e2fc2f1bb43053107f449de23d7c6d8c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 11:46:09</sys_updated_on>
+        <type display_value="">4b940bd3b7533210c63c06dd1e11a92b</type>
+    </sys_security_acl>
+</record_update>

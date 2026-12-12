@@ -1,0 +1,15 @@
+.DS_Store
+.now/
+dist/
+node_modules/
+target/
+*.tsbuildinfo
+.jest_cache
+
+# OAuth client records contain client secrets. They stay on the instance.
+metadata/update/oauth_entity_[0-9a-f]*.xml
+
+# Local files
+.env*
+*.docx
+my-react-app

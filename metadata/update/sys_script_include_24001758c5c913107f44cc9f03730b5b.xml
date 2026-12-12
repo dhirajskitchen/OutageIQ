@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_outageiq.OutageRecoveryDecisionService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Calculates recovery option feasibility and weighted scores for OutageIQ outages.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>OutageRecoveryDecisionService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var OutageRecoveryDecisionService = Class.create();
+OutageRecoveryDecisionService.prototype = {
+    initialize: function() {},
+
+    calculateScore: function(option) {
+        var result = {
+            feasible: false,
+            total_score: null,
+            reason: "",
+            weights_version: "v1"
+        };
+
+        if (!option) {
+            result.reason = "Recovery Option data is missing.";
+            return result;
+        }
+
+        var isFeasible = option.feasible === true ||
+            option.feasible === "true" ||
+            option.feasible === "1";
+
+        if (!isFeasible) {
+            result.reason = option.infeasible_reason ||
+                "Option is not feasible";
+            return result;
+        }
+
+        var business = this._score(option.business_score);
+        var restoration = this._score(option.restoration_score);
+        var confidence = this._score(option.confidence_score);
+        var speed = this._score(option.speed_score);
+
+        if (business === null || restoration === null ||
+            confidence === null || speed === null) {
+            result.reason =
+                "Missing or invalid component score. Expected 0-100.";
+            return result;
+        }
+
+        result.feasible = true;
+        result.total_score = Math.round(
+            (business * 0.40 +
+             restoration * 0.25 +
+             confidence * 0.20 +
+             speed * 0.15) * 100
+        ) / 100;
+
+        return result;
+    },
+
+    scoreOutageOptions: function(outageSysId) {
+        var summary = {
+            success: false,
+            processed: 0,
+            scored: 0,
+            infeasible: 0,
+            errors: []
+        };
+
+        if (!this._validSysId(outageSysId)) {
+            summary.errors.push("A valid Outage sys_id is required.");
+            return summary;
+        }
+
+        var options = new GlideRecord(
+            "x_snc_outageiq_recovery_option"
+        );
+
+        options.addQuery("outage", outageSysId);
+        options.query();
+
+        while (options.next()) {
+            summary.processed++;
+
+            var input = this._getOptionInput(options);
+            var result = this.calculateScore(input);
+
+            if (!result.feasible) {
+                if (input.feasible === "1" ||
+                    input.feasible === "true") {
+                    summary.errors.push(
+                        options.getUniqueValue() + ": " + result.reason
+                    );
+                    continue;
+                }
+
+                options.setValue("total_score", "");
+                options.update();
+                summary.infeasible++;
+                continue;
+            }
+
+            options.setValue("total_score", result.total_score);
+            options.update();
+            summary.scored++;
+        }
+
+        summary.success = summary.errors.length === 0;
+        return summary;
+    },
+
+    evaluateAndRecommend: function(outageSysId) {
+        var result = {
+            success: false,
+            outage_id: outageSysId || "",
+            processed: 0,
+            feasible: 0,
+            infeasible: 0,
+            insufficient_evidence: 0,
+            ranked_options: [],
+            recommended_option_id: "",
+            recommended_option_code: "",
+            decision_snapshot: null,
+            errors: []
+        };
+
+        if (!this._validSysId(outageSysId)) {
+            result.errors.push("A valid Outage sys_id is required.");
+            return result;
+        }
+
+        var outage = new GlideRecord("x_snc_outageiq_outage");
+
+        if (!outage.get(outageSysId)) {
+            result.errors.push("Outage record was not found.");
+            return result;
+        }
+
+        var options = new GlideRecord(
+            "x_snc_outageiq_recovery_option"
+        );
+
+        options.addQuery("outage", outageSysId);
+        options.orderBy("option_code");
+        options.query();
+
+        var eligible = [];
+
+        while (options.next()) {
+            result.processed++;
+
+            var optionId = options.getUniqueValue();
+            var input = this._getOptionInput(options);
+            var scoreResult = this.calculateScore(input);
+            var evidence = options.getValue("evidence");
+
+            if (input.feasible !== "1" &&
+                input.feasible !== "true") {
+
+                options.setValue("total_score", "");
+                options.setValue("recommendation_state", "infeasible");
+                options.update();
+
+                result.infeasible++;
+                continue;
+            }
+
+            if (!scoreResult.feasible || !evidence ||
+                !String(evidence).replace(/\s/g, "")) {
+
+                options.setValue("total_score", "");
+                options.setValue(
+                    "recommendation_state",
+                    "insufficient_evidence"
+                );
+                options.update();
+
+                result.insufficient_evidence++;
+                continue;
+            }
+
+            options.setValue("total_score", scoreResult.total_score);
+            options.setValue(
+                "recommendation_state",
+                "not_recommended"
+            );
+            options.update();
+
+            eligible.push({
+                option_id: optionId,
+                option_code: options.getValue("option_code"),
+                option_type: options.getValue("option_type"),
+                total_score: scoreResult.total_score,
+                business_score: this._score(input.business_score),
+                restoration_score: this._score(input.restoration_score),
+                confidence_score: this._score(input.confidence_score),
+                speed_score: this._score(input.speed_score),
+                evidence: evidence
+            });
+
+            result.feasible++;
+        }
+
+        eligible.sort(function(a, b) {
+            if (b.total_score !== a.total_score) {
+                return b.total_score - a.total_score;
+            }
+
+            var codeA = a.option_code || "";
+            var codeB = b.option_code || "";
+
+            if (codeA < codeB) return -1;
+            if (codeA > codeB) return 1;
+            return 0;
+        });
+
+        var i;
+
+        for (i = 0; i < eligible.length; i++) {
+            eligible[i].rank = i + 1;
+
+            result.ranked_options.push({
+                rank: i + 1,
+                option_id: eligible[i].option_id,
+                option_code: eligible[i].option_code,
+                option_type: eligible[i].option_type,
+                total_score: eligible[i].total_score
+            });
+        }
+
+        if (eligible.length > 0) {
+            var winner = eligible[0];
+
+            var winningOption = new GlideRecord(
+                "x_snc_outageiq_recovery_option"
+            );
+
+            if (!winningOption.get(winner.option_id)) {
+                result.errors.push(
+                    "Could not reload the highest-ranked option."
+                );
+                return result;
+            }
+
+            winningOption.setValue(
+                "recommendation_state",
+                "recommended"
+            );
+            winningOption.update();
+
+            outage.setValue("selected_option", winner.option_id);
+            outage.update();
+
+            result.recommended_option_id = winner.option_id;
+            result.recommended_option_code = winner.option_code;
+
+            result.decision_snapshot = {
+                weights_version: "v1",
+                weights: {
+                    business: 40,
+                    restoration: 25,
+                    confidence: 20,
+                    speed: 15
+                },
+                selected_option_id: winner.option_id,
+                selected_option_code: winner.option_code,
+                selected_option_type: winner.option_type,
+                component_scores: {
+                    business: winner.business_score,
+                    restoration: winner.restoration_score,
+                    confidence: winner.confidence_score,
+                    speed: winner.speed_score
+                },
+                total_score: winner.total_score,
+                evidence: winner.evidence,
+                explanation:
+                    "Selected the highest-scoring feasible option " +
+                    "using the v1 weighted recovery scoring policy."
+            };
+
+        } else {
+            outage.setValue("selected_option", "");
+            outage.update();
+
+            result.decision_snapshot = {
+                weights_version: "v1",
+                selected_option_id: "",
+                explanation:
+                    "No Recovery Option met the feasibility, scoring " +
+                    "and evidence requirements. Human review is required."
+            };
+        }
+
+        result.success = result.errors.length === 0;
+        return result;
+    },
+
+    _getOptionInput: function(options) {
+        return {
+            feasible: options.getValue("feasible"),
+            infeasible_reason: options.getValue("infeasible_reason"),
+            business_score: options.getValue("business_score"),
+            restoration_score: options.getValue("restoration_score"),
+            confidence_score: options.getValue("confidence_score"),
+            speed_score: options.getValue("speed_score")
+        };
+    },
+
+    _validSysId: function(sysId) {
+        return !!sysId &&
+            /^[0-9a-f]{32}$/i.test(sysId);
+    },
+
+    _score: function(value) {
+        if (value === null || value === undefined ||
+            value === "") {
+            return null;
+        }
+
+        var number = Number(value);
+
+        if (isNaN(number) || number < 0 || number > 100) {
+            return null;
+        }
+
+        return number;
+    },
+
+    type: "OutageRecoveryDecisionService"
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 13:06:31</sys_created_on>
+        <sys_id>24001758c5c913107f44cc9f03730b5b</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>OutageRecoveryDecisionService</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_script_include_24001758c5c913107f44cc9f03730b5b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 19:50:09</sys_updated_on>
+    </sys_script_include>
+</record_update>

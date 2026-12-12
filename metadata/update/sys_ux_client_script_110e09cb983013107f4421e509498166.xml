@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Outage Workspace default">ae70d6b2e17813107f44a0ea1d8b0f0b</macroponent>
+        <name>highlighted_value_1/now_default/color</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+
+function evaluateProperty({ api }) {
+  const dr = api.data.outage_record || {};
+  const items = (dr.result && dr.result.items) || dr.items || (dr.output && dr.output.items) || [];
+  const f = items.find(i => i.label === 'priority');
+  return { '1': 'critical', '2': 'warning', '3': 'info' }[f ? f.id : ''] || 'info';
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 06:41:40</sys_created_on>
+        <sys_id>110e09cb983013107f4421e509498166</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>highlighted_value_1/now_default/color</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_ux_client_script_110e09cb983013107f4421e509498166</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 06:41:40</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

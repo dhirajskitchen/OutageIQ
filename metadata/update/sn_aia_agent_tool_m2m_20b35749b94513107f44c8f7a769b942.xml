@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent_tool_m2m">
+    <sn_aia_agent_tool_m2m action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <agent display_value="OutageIQ Recovery Advisor">750ebc41c80513107f44ae90195ece36</agent>
+        <description>Retrieve all recovery options associated with the supplied Outage sys_id, including feasibility, component scores, total scores, evidence, ETR bounds and recommendation state. This operation must only read records.</description>
+        <display_mode>inline</display_mode>
+        <display_output>true</display_output>
+        <document_status/>
+        <entity>sn_aia_agent</entity>
+        <entity_id>750ebc41c80513107f44ae90195ece36</entity_id>
+        <execution_mode>copilot</execution_mode>
+        <inputs>[{"name":"outage_sys_id","value":"","description":"Sys_id of the Outage whose recovery options must be retrieved.","mandatory":false},{"name":"crudInputs","value":{"operation":"lookup","table":{"value":"x_snc_outageiq_recovery_option","displayValue":"Recovery Option"},"query":"outage=11387e17b4f413107f449de23d7c6df9","returnFields":[{"name":"sys_id","label":"Sys ID","type":"GUID","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"sys_id","sublabel":"sys_id"},{"name":"option_code","label":"Option Code","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"option_code","sublabel":"option_code"},{"name":"option_type","label":"Option Type","type":"choice","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"option_type","sublabel":"option_type"},{"name":"outage","label":"Outage","type":"reference","referenceTable":"x_snc_outageiq_outage","referenceTableDefaultField":"number","referenceKey":null,"id":"outage","sublabel":"outage"},{"name":"feasible","label":"Feasible","type":"boolean","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"feasible","sublabel":"feasible"},{"name":"infeasible_reason","label":"Infeasible Reason","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"infeasible_reason","sublabel":"infeasible_reason"},{"name":"business_score","label":"Business Score","type":"decimal","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"business_score","sublabel":"business_score"},{"name":"confidence_score","label":"Confidence Score","type":"decimal","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"confidence_score","sublabel":"confidence_score"},{"name":"restoration_score","label":"Restoration Score","type":"decimal","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"restoration_score","sublabel":"restoration_score"},{"name":"speed_score","label":"Speed Score","type":"decimal","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"speed_score","sublabel":"speed_score"},{"name":"total_score","label":"Total Score","type":"decimal","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"total_score","sublabel":"total_score"},{"name":"evidence","label":"Evidence","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"evidence","sublabel":"evidence"},{"name":"etr_lower","label":"ETR Lower","type":"glide_date_time","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"etr_lower","sublabel":"etr_lower"},{"name":"etr_upper","label":"ETR Upper","type":"glide_date_time","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"etr_upper","sublabel":"etr_upper"},{"name":"recommendation_state","label":"Recommendation State","type":"choice","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"recommendation_state","sublabel":"recommendation_state"}],"limit":"1","orderBy":"total_score","sortType":"z_to_a"},"description":"CRUD Input Variables. These are already pre-defined. Under no circumstances should you prompt the user for this information or attempt to change these values."}]</inputs>
+        <max_auto_executions>10</max_auto_executions>
+        <name>Get Recovery Options</name>
+        <output_transformation_strategy>none</output_transformation_strategy>
+        <post_message/>
+        <post_processing_script/>
+        <pre_message/>
+        <pre_run>false</pre_run>
+        <requires_text_refined_message>false</requires_text_refined_message>
+        <requires_widget_transformation>true</requires_widget_transformation>
+        <should_display_refined_message>false</should_display_refined_message>
+        <sys_class_name>sn_aia_agent_tool_m2m</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 20:25:05</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>20b35749b94513107f44c8f7a769b942</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Get Recovery Options</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sn_aia_agent_tool_m2m_20b35749b94513107f44c8f7a769b942</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 11:16:06</sys_updated_on>
+        <timeout/>
+        <tool display_value="Get Recovery Options">e8b35749b94513107f44c8f7a769b918</tool>
+        <tool_attributes>{}</tool_attributes>
+        <transformation_instructions/>
+        <widgets>db0e858eff62b210f465ffffffffff2c</widgets>
+    </sn_aia_agent_tool_m2m>
+</record_update>

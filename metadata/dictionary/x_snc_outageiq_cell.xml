@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="2fc83af2e1f053107f44a0ea1d8b0fe9" label="Cell" max_length="40" name="x_snc_outageiq_cell" type="collection">
+        <element label="Network Element" max_length="32" name="network_element" reference="x_snc_outageiq_network_element" type="reference"/>
+        <element label="Site" max_length="32" name="site" reference="x_snc_outageiq_site" type="reference"/>
+        <element label="Subscriber Count" max_length="40" name="subscriber_count" type="integer"/>
+        <element display="true" label="Cell ID" max_length="40" name="cell_id" type="string"/>
+        <element choice="1" default="operational" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Degraded" sequence="200" value="degraded"/>
+                <element inactive_on_update="false" label="Operational" sequence="100" value="operational"/>
+                <element inactive_on_update="false" label="Down" sequence="300" value="down"/>
+            </choice>
+        </element>
+        <element choice="1" label="Technology" max_length="40" name="technology" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="5G" value="5g"/>
+                <element inactive_on_update="false" label="4G" sequence="100" value="4g"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="network_element"/>
+        </index>
+        <index name="index2">
+            <element name="site"/>
+        </index>
+    </element>
+</database>

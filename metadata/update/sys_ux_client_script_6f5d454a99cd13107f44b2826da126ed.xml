@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Outage Workspace default">ae70d6b2e17813107f44a0ea1d8b0f0b</macroponent>
+        <name>doBlock</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function handler({ api }) {
+  const TARGET = 'blocked';   // accepted | in_progress | blocked | completed
+  const taskId = api.state.task_sys_id;
+  if (!taskId) return;
+  const nice = v => v ? v.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()) : '';
+  const toRow = t => ({
+    sys_id: t.sys_id,
+    number: t.number || 'No number',
+    option: t.option || 'Option not linked',
+    group: t.assignment_group || 'Unassigned',
+    assignee: t.assigned_to || 'Not assigned',
+    site: t.site || 'Not provided',
+    skill: t.required_skill || 'Not provided',
+    task_state: t.task_state,
+    state_label: nice(t.task_state) || 'Unknown',
+    completed: t.completed_at || ''
+  });
+
+  api.setState('task_action_state', 'working');
+  api.setState('task_action_message', '');
+  fetch('/api/x_snc_outageiq/outageiq/task/' + encodeURIComponent(taskId) + '/transition', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-UserToken': window.g_ck || '' },
+    credentials: 'same-origin',
+    body: JSON.stringify({ to_state: TARGET })
+  })
+    .then(r => r.json().then(j => ({ status: r.status, body: j.result || {}, raw: j })))
+    .then(res => {
+      if (res.body.ok && res.body.task) {
+        api.setState('task_rows', [toRow(res.body.task)]);
+        api.setState('task_action_state', 'idle');
+        if (api.data.outage_record && api.data.outage_record.refresh) api.data.outage_record.refresh();
+      } else {
+        const msg = res.body.message || (res.raw.error && res.raw.error.message) || 'Update failed.';
+        api.setState('task_action_message', msg);
+        api.setState('task_action_state', 'error');
+      }
+    })
+    .catch(() => {
+      api.setState('task_action_message', 'Update failed. Check your connection and try again.');
+      api.setState('task_action_state', 'error');
+    });
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 14:19:55</sys_created_on>
+        <sys_id>6f5d454a99cd13107f44b2826da126ed</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>doBlock</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_ux_client_script_6f5d454a99cd13107f44b2826da126ed</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 14:19:55</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

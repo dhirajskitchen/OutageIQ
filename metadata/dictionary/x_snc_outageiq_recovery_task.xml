@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="9c584776e17453107f44a0ea1d8b0f65" extends="sn_customerservice_task" label="Recovery Task" max_length="40" name="x_snc_outageiq_recovery_task" type="collection">
+        <element choice="1" default="assigned" label="&#9;Task State" max_length="40" name="task_state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Accepted" sequence="200" value="accepted"/>
+                <element inactive_on_update="false" label="Completed" sequence="500" value="completed"/>
+                <element inactive_on_update="false" label="Blocked" sequence="400" value="blocked"/>
+                <element inactive_on_update="false" label="Cancelled" sequence="600" value="cancelled"/>
+                <element inactive_on_update="false" label="Assigned" sequence="100" value="assigned"/>
+                <element inactive_on_update="false" label="In Progress" sequence="300" value="in_progress"/>
+            </choice>
+        </element>
+        <element label="Outage" max_length="32" name="outage" reference="x_snc_outageiq_outage" type="reference"/>
+        <element label="Completed At" max_length="40" name="completed_at" type="glide_date_time"/>
+        <element label="Required Skill" max_length="100" name="required_skill" type="string"/>
+        <element label="Site" max_length="32" name="site" reference="x_snc_outageiq_site" type="reference"/>
+        <element label="Option" max_length="32" name="option" reference="x_snc_outageiq_recovery_option" type="reference"/>
+    </element>
+</database>

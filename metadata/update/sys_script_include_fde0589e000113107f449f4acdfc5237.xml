@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_outageiq.OutageQueueService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>OutageQueueService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var OutageQueueService = Class.create();
+OutageQueueService.prototype = {
+    initialize: function() {},
+
+    // SLA Assessment column names, guessed from labels. Fix any that differ.
+    F: {
+        outage: 'outage', // Outage
+        contract: 'contract', // Contract -> SLA Contract (has 'customer')
+        atRisk: 'at_risk', // At Risk
+        breach: 'breach', // Breach (could be 'breached')
+        projected: 'projected_duration', // Projected Duration
+        actual: 'actual_duration' // Actual Duration
+    },
+
+    getQueue: function() {
+        var F = this.F;
+        var rows = [],
+            p1 = 0,
+            riskyOutages = 0,
+            riskyCustomers = {};
+
+        var gr = new GlideRecord('x_snc_outageiq_outage');
+        gr.addEncodedQuery('statusNOT INresolved'); // use the same "open" filter as your queue
+        gr.orderBy('priority');
+        gr.orderByDesc('start_time');
+        gr.query();
+
+        while (gr.next()) {
+            var id = gr.getUniqueValue();
+            if (gr.getValue('priority') == '1') p1++;
+
+            var row = {
+                sys_id: id,
+                number: gr.getValue('number'),
+                priority: gr.getDisplayValue('priority'),
+                incident: gr.getDisplayValue('native_incident'),
+                root_element: gr.getDisplayValue('root_element'),
+                started: gr.getDisplayValue('start_time'),
+                sites: null,
+                customers: null,
+                sla_state: 'not_assessed',
+                sla_label: 'Not assessed'
+            };
+
+            // Sites / customers (read-only calculation)
+            try {
+                var br = new BlastRadiusService().calculate(id);
+                row.sites = (br.sites || []).length;
+                row.customers = (br.customers || []).length;
+            } catch (e) {
+                gs.error('OutageQueueService blast radius failed for ' + id + ': ' + e);
+            }
+
+            // SLA state from saved assessments only (never calls assessOutage)
+            var a = new GlideRecord('x_snc_outageiq_sla_assessment');
+            a.addQuery(F.outage, id);
+            a.query();
+
+            var total = 0,
+                breached = 0,
+                atRisk = 0,
+                unknown = 0;
+            while (a.next()) {
+                total++;
+                var hasDuration = !gs.nil(a.getValue(F.projected)) || !gs.nil(a.getValue(F.actual));
+                if (!hasDuration) {
+                    unknown++;
+                    continue;
+                } // flags can read false when unknown
+
+                if (a.getValue(F.breach) == '1') {
+                    breached++;
+                } else if (a.getValue(F.atRisk) == '1') {
+                    atRisk++;
+                    var cust = a.getElement(F.contract + '.customer').toString();
+                    if (cust) riskyCustomers[cust] = true;
+                }
+            }
+
+            if (total > 0) {
+                if (breached > 0) {
+                    row.sla_state = 'breached';
+                    row.sla_label = breached + ' breached';
+                    if (atRisk > 0) row.sla_label += ', ' + atRisk + ' at risk';
+                    riskyOutages++;
+                } else if (atRisk > 0) {
+                    row.sla_state = 'at_risk';
+                    row.sla_label = atRisk + ' at risk';
+                    riskyOutages++;
+                } else if (unknown === total) {
+                    row.sla_state = 'etr_pending';
+                    row.sla_label = 'ETR pending';
+                } else {
+                    row.sla_state = 'ok';
+                    row.sla_label = 'Within SLA';
+                }
+            }
+            rows.push(row);
+        }
+
+        return {
+            rows: rows,
+            kpis: {
+                open: rows.length,
+                p1: p1,
+                sla_outages: riskyOutages,
+                sla_customers: Object.keys(riskyCustomers).length
+            }
+        };
+    },
+
+    type: 'OutageQueueService'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 03:31:42</sys_created_on>
+        <sys_id>fde0589e000113107f449f4acdfc5237</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>OutageQueueService</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_script_include_fde0589e000113107f449f4acdfc5237</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 03:38:03</sys_updated_on>
+    </sys_script_include>
+</record_update>

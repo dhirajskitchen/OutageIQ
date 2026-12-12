@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Outage Workspace default">ae70d6b2e17813107f44a0ea1d8b0f0b</macroponent>
+        <name>chain_repeater/repeatWith</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function evaluateProperty({ api }) {
+  // TEMPORARY. Replace this whole script with BlastRadiusService output on Dec 3.
+  const val  = (r, n) => (r[n] && r[n].value !== null && r[n].value !== undefined) ? String(r[n].value) : '';
+  const disp = (r, n) => (r[n] && r[n].displayValue) ? r[n].displayValue : '';
+  const o = api.data.outage_record || {};
+  const items = (o.result && o.result.items) || o.items || (o.output && o.output.items) || [];
+  const rf = items.find(i => i.label === 'root_element');
+  const rootId = rf ? rf.id : '';
+  const raw = (api.data.topology_elements && api.data.topology_elements.results) || [];
+  if (!rootId || !raw.length) return [];
+
+  const byId = {};
+  raw.forEach(r => {
+    const id = (r._row_data && r._row_data.uniqueValue) || '';
+    byId[id] = {
+      sys_id: id,
+      name: disp(r, 'name') || '–',
+      element_id: disp(r, 'element_id') || '–',
+      element_type: disp(r, 'element_type') || '–',
+      status: disp(r, 'status') || '–',
+      site: disp(r, 'site') || '–',
+      upstream: val(r, 'upstream_element')
+    };
+  });
+  if (!byId[rootId]) return [];
+
+  const upstream = [];                         // ancestors, nearest first
+  let cur = byId[rootId].upstream, guard = 0;
+  while (cur && byId[cur] && guard++ < 10) { upstream.unshift(byId[cur]); cur = byId[cur].upstream; }
+
+  const down = [];                             // everything fed by the root
+  let frontier = [rootId], seen = {}; seen[rootId] = true; guard = 0;
+  while (frontier.length && guard++ < 10) {
+    const next = [];
+    Object.keys(byId).forEach(id => {
+      if (!seen[id] && frontier.indexOf(byId[id].upstream) !== -1) {
+        seen[id] = true; down.push(byId[id]); next.push(id);
+      }
+    });
+    frontier = next;
+  }
+
+  const nodes = []
+    .concat(upstream.map(n => Object.assign({ role: 'Upstream' }, n)))
+    .concat([Object.assign({ role: 'Failed root' }, byId[rootId])])
+    .concat(down.map(n => Object.assign({ role: 'Impacted' }, n)));
+    return nodes.map((n, i) => Object.assign(
+    { arrow: i > 0 ? '↓' : '', upstream_name: (byId[n.upstream] || {}).name || '–' },
+    n
+  ));
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 12:04:59</sys_created_on>
+        <sys_id>d6fd6f5bb43053107f449de23d7c6d0e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>chain_repeater/repeatWith</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_ux_client_script_d6fd6f5bb43053107f449de23d7c6d0e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 12:10:02</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

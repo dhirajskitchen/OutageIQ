@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_version">
+    <sn_aia_version action="INSERT_OR_UPDATE">
+        <condition/>
+        <instructions>1. Review the supplied ServiceNow Incident details and correlated network event evidence.
+2. Review the supplied blast-radius results, including affected sites, cells, circuits, services, customers and subscriber totals. Treat these as authoritative inputs; do not recalculate numerical totals.
+3. Review the supplied SLA assessment and identify supported SLA concerns. Do not invent contract values, breach status or credits.
+4. Summarize the incident using the available evidence.
+5. State a root-cause hypothesis and distinguish confirmed facts from inference.
+6. Explain business impact using only the supplied impact information.
+7. Identify missing, incomplete or conflicting evidence and explain how it limits confidence.
+8. Return structured findings containing: summary, root_cause_hypothesis, evidence_items, business_impact, sla_concerns, missing_evidence and confidence.
+9. Remain read-only. Do not modify records, approve decisions or execute recovery actions.</instructions>
+        <state>published</state>
+        <sys_class_name>sn_aia_version</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:45:58</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>4cf18f1dd4c913107f44cd21a3d172ff</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>V1</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sn_aia_version_4cf18f1dd4c913107f44cd21a3d172ff</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:45:58</sys_updated_on>
+        <target_id>f28cb691d4c913107f44cd21a3d17243</target_id>
+        <target_table>sn_aia_agent</target_table>
+        <version_name>V1</version_name>
+        <version_number>1</version_number>
+    </sn_aia_version>
+</record_update>

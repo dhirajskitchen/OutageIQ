@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Outage Workspace default">ae70d6b2e17813107f44a0ea1d8b0f0b</macroponent>
+        <name>execution_summary/now_default/text</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function evaluateProperty({ api }) {
+  const dr = api.data.outage_record || {};
+  const items = (dr.result && dr.result.items) || dr.items || (dr.output && dr.output.items) || [];
+  const ap = items.find(i => i.label === 'approval_state');
+  const approval = ap ? ap.id : '';
+  const ls = api.state.task_load_state;
+  const t = (api.state.task_rows || [])[0];
+
+  if (ls === 'loading') return 'Loading execution status…';
+  if (ls === 'error') return 'Execution data could not be loaded. Try Refresh.';
+  if (!approval) return 'Approval state unavailable.';
+  if (approval === 'rejected') {
+    return t ? 'Recommendation rejected, but a task exists. This should not happen; report it to backend.'
+             : 'Recommendation rejected. No recovery task was created.';
+  }
+  if (approval === 'not_requested') return 'Recovery not started. Submit a recommendation for approval first.';
+  if (approval === 'requested') return 'Waiting for NOC Lead approval. No recovery task yet.';
+  if (!t) return 'Approved. Waiting for the recovery task to be created.';
+  if (t.task_state === 'completed') return 'Task ' + t.number + ' is completed. The incident stays open until restoration is verified.';
+  return 'Approved. Task ' + t.number + ' is ' + t.state_label.toLowerCase() + '.';
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 14:19:55</sys_created_on>
+        <sys_id>ab5d454a99cd13107f44b2826da126ed</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>execution_summary/now_default/text</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_ux_client_script_ab5d454a99cd13107f44b2826da126ed</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 14:19:55</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

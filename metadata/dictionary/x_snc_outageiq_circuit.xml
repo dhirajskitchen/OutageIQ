@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="eb4d3a7ee1f053107f44a0ea1d8b0fbf" label="Circuit" max_length="40" name="x_snc_outageiq_circuit" type="collection">
+        <element label="Circuit ID" max_length="40" name="circuit_id" type="string"/>
+        <element label="Service" max_length="32" name="service" reference="x_snc_outageiq_service" type="reference"/>
+        <element label="Primary Element" max_length="32" name="primary_element" reference="x_snc_outageiq_network_element" type="reference"/>
+        <element label="Customer" max_length="32" name="customer" reference="x_snc_outageiq_enterprise_customer" type="reference"/>
+        <element choice="1" default="operational" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Down" sequence="300" value="down"/>
+                <element inactive_on_update="false" label="Operational" sequence="100" value="operational"/>
+                <element inactive_on_update="false" label="Degraded" sequence="200" value="degraded"/>
+            </choice>
+        </element>
+        <element label="A End Site" max_length="32" name="a_end_site" reference="x_snc_outageiq_site" type="reference"/>
+        <element label="Z End Site" max_length="32" name="z_end_site" reference="x_snc_outageiq_site" type="reference"/>
+        <index name="index">
+            <element name="service"/>
+        </index>
+        <index name="index2">
+            <element name="a_end_site"/>
+        </index>
+        <index name="index3">
+            <element name="customer"/>
+        </index>
+        <index name="index4">
+            <element name="primary_element"/>
+        </index>
+        <index name="index5">
+            <element name="z_end_site"/>
+        </index>
+    </element>
+</database>

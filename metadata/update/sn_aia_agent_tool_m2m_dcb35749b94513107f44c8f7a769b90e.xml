@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent_tool_m2m">
+    <sn_aia_agent_tool_m2m action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <agent display_value="OutageIQ Recovery Advisor">750ebc41c80513107f44ae90195ece36</agent>
+        <description>Retrieve an existing Outage record using its sys_id. Return the outage context and available ETR, impact, priority and SLA information. This tool must only read records and must not create, update or delete any data.</description>
+        <display_mode>inline</display_mode>
+        <display_output>true</display_output>
+        <document_status/>
+        <entity>sn_aia_agent</entity>
+        <entity_id>750ebc41c80513107f44ae90195ece36</entity_id>
+        <execution_mode>copilot</execution_mode>
+        <inputs>[{"name":"outage_sys_id","value":"","description":"The sys_id of the Outage record to retrieve. Must be a valid 32-character ServiceNow sys_id","mandatory":false},{"name":"crudInputs","value":{"operation":"lookup","table":{"value":"x_snc_outageiq_outage","displayValue":"Outage"},"query":"sys_id=40b3950798b013107f4421e5094981ac","returnFields":[{"name":"number","label":"Number","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"number","sublabel":"number"},{"name":"cause","label":"Cause","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"cause","sublabel":"cause"},{"name":"confidence","label":"Confidence","type":"decimal","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"confidence","sublabel":"confidence"},{"name":"region","label":"Region","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"region","sublabel":"region"},{"name":"status","label":"Status","type":"choice","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"status","sublabel":"status"},{"name":"start_time","label":"Start Time","type":"glide_date_time","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"start_time","sublabel":"start_time"},{"name":"etr_point","label":"ETR Point","type":"glide_date_time","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"etr_point","sublabel":"etr_point"},{"name":"etr_upper","label":"ETR Upper","type":"glide_date_time","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"etr_upper","sublabel":"etr_upper"},{"name":"etr_lower","label":"ETR Lower","type":"glide_date_time","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"etr_lower","sublabel":"etr_lower"},{"name":"etr_evidence_count","label":"ETR Evidence Count","type":"integer","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"etr_evidence_count","sublabel":"etr_evidence_count"},{"name":"etr_method","label":"ETR Method","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"etr_method","sublabel":"etr_method"},{"name":"priority","label":"Priority","type":"choice","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"priority","sublabel":"priority"},{"name":"selected_option","label":"Selected Option","type":"reference","referenceTable":"x_snc_outageiq_recovery_option","referenceTableDefaultField":"sys_id","referenceKey":null,"id":"selected_option","sublabel":"selected_option"},{"name":"sys_id","label":"Sys ID","type":"GUID","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"sys_id","sublabel":"sys_id"},{"name":"ai_summary","label":"AI Summary","type":"string","referenceTable":null,"referenceTableDefaultField":null,"referenceKey":null,"id":"ai_summary","sublabel":"ai_summary"}],"limit":"1","orderBy":"","sortType":""},"description":"CRUD Input Variables. These are already pre-defined. Under no circumstances should you prompt the user for this information or attempt to change these values."}]</inputs>
+        <max_auto_executions>10</max_auto_executions>
+        <name>Get Outage Record</name>
+        <output_transformation_strategy>none</output_transformation_strategy>
+        <post_message/>
+        <post_processing_script/>
+        <pre_message/>
+        <pre_run>false</pre_run>
+        <requires_text_refined_message>false</requires_text_refined_message>
+        <requires_widget_transformation>true</requires_widget_transformation>
+        <should_display_refined_message>false</should_display_refined_message>
+        <sys_class_name>sn_aia_agent_tool_m2m</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 20:25:03</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>dcb35749b94513107f44c8f7a769b90e</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Get Outage Record</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sn_aia_agent_tool_m2m_dcb35749b94513107f44c8f7a769b90e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 10:58:40</sys_updated_on>
+        <timeout/>
+        <tool display_value="Get Outage Record">bba39349b94513107f44c8f7a769b902</tool>
+        <tool_attributes>{}</tool_attributes>
+        <transformation_instructions/>
+        <widgets>db0e858eff62b210f465ffffffffff2c</widgets>
+    </sn_aia_agent_tool_m2m>
+</record_update>

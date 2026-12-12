@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="DELETE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 10:41:43</sys_created_on>
+        <sys_id>38a4520b983053107f4421e5094981ea</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_outageiq_recovery_task.x_snc_outageiq.recovery_task_user</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_security_acl display_value="x_snc_outageiq_recovery_task">b0a4520b983053107f4421e5094981e1</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_38a4520b983053107f4421e5094981ea</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:41:43</sys_updated_on>
+        <sys_user_role display_value="x_snc_outageiq.recovery_task_user" name="x_snc_outageiq.recovery_task_user">c4a4520b983053107f4421e50949811d</sys_user_role>
+    </sys_security_acl_role>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</application>
+        <file_path/>
+        <instance_id>2905706197b0175007d2fd81c153afa7</instance_id>
+        <instance_name>sya-nov-3729-0025</instance_name>
+        <name>sys_security_acl_role_38a4520b983053107f4421e5094981ea</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role"><sys_security_acl_role action="INSERT_OR_UPDATE"><sys_class_name>sys_security_acl_role</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-01 10:41:43</sys_created_on><sys_id>38a4520b983053107f4421e5094981ea</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_snc_outageiq_recovery_task.x_snc_outageiq.recovery_task_user</sys_name><sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package><sys_policy/><sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope><sys_security_acl display_value="x_snc_outageiq_recovery_task">b0a4520b983053107f4421e5094981e1</sys_security_acl><sys_update_name>sys_security_acl_role_38a4520b983053107f4421e5094981ea</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-01 10:41:43</sys_updated_on><sys_user_role display_value="x_snc_outageiq.recovery_task_user" name="x_snc_outageiq.recovery_task_user">c4a4520b983053107f4421e50949811d</sys_user_role></sys_security_acl_role></record_update>]]></payload>
+        <payload_hash>1446952066</payload_hash>
+        <record_name>x_snc_outageiq_recovery_task.x_snc_outageiq.recovery_task_user</record_name>
+        <reverted_from/>
+        <source>50d78e36e17413107f44a0ea1d8b0f30</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 10:41:44</sys_created_on>
+        <sys_id>30a4520b983053107f4421e5094981f6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2313236ab0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:41:44</sys_updated_on>
+        <type>Access Roles</type>
+        <update_guid>34a4520b233053105d5d2a9de6bf70f5</update_guid>
+        <update_guid_history>34a4520b233053105d5d2a9de6bf70f5:1446952066</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="x_snc_outageiq_recovery_task.x_snc_outageiq.recovery_task_user">0b8aaf4f98b853107f4421e50949815a</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 16:57:04</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl_role">sys_security_acl_role</sys_db_object>
+        <sys_id>0dbef3d597c243b8a4835f333be9a840</sys_id>
+        <sys_metadata>38a4520b983053107f4421e5094981ea</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_outageiq_recovery_task.x_snc_outageiq.recovery_task_user</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_parent display_value="x_snc_outageiq_recovery_task">b0a4520b983053107f4421e5094981e1</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_scope_delete display_value="">73fdcdfc114a475a9da69c2b361d4c59</sys_scope_delete>
+        <sys_update_name>sys_security_acl_role_38a4520b983053107f4421e5094981ea</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_role_38a4520b983053107f4421e5094981ea">30a4520b983053107f4421e5094981f6</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 16:57:04</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

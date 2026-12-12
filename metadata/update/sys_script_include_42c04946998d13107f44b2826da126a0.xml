@@ -1,0 +1,980 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_outageiq.OutageWorkspaceDataService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Provides structured workspace data using existing OutageIQ records and backend services.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>OutageWorkspaceDataService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var OutageWorkspaceDataService = Class.create();
+
+OutageWorkspaceDataService.prototype = {
+
+    initialize: function() {},
+
+    _authorized: function() {
+        return gs.hasRole('x_snc_outageiq.admin') ||
+            gs.hasRole('x_snc_outageiq.noc_engineer') ||
+            gs.hasRole('x_snc_outageiq.noc_lead');
+    },
+
+    _error: function(message) {
+        return {
+            success: false,
+            message: message
+        };
+    },
+
+    // SAFE FIELD ACCESS
+
+    _value: function(gr, field) {
+        if (!gr.isValidField(field)) {
+            return null;
+        }
+
+        if (!gr.getElement(field).canRead()) {
+            return null;
+        }
+
+        return gr.getValue(field);
+    },
+
+    _display: function(gr, field) {
+        if (this._value(gr, field) === null) {
+            return null;
+        }
+
+        return gr.getDisplayValue(field);
+    },
+
+    _number: function(gr, field) {
+        var value = this._value(gr, field);
+
+        if (value === null || value === '') {
+            return null;
+        }
+
+        var number = Number(value);
+
+        return isFinite(number) ? number : null;
+    },
+
+    _boolean: function(gr, field) {
+        var value = this._value(gr, field);
+
+        if (value === null || value === '') {
+            return null;
+        }
+
+        return value === '1' || value === 'true';
+    },
+
+    _json: function(value) {
+        if (!value) {
+            return null;
+        }
+
+        try {
+            return JSON.parse(value);
+        } catch (e) {
+            return value;
+        }
+    },
+
+    // JOURNAL RETRIEVAL
+
+    _journal: function(gr, field) {
+        if (!gr.isValidField(field)) {
+            return null;
+        }
+
+        try {
+            var element = gr.getElement(field);
+
+            if (!element.canRead()) {
+                return null;
+            }
+
+            return element.getJournalEntry(-1) || '';
+
+        } catch (e) {
+            return null;
+        }
+    },
+
+    // NETWORK EVENTS
+
+    _getEvents: function(outageId) {
+        var result = [];
+
+        var gr = new GlideRecordSecure(
+            'x_snc_outageiq_network_event'
+        );
+
+        gr.addQuery('outage', outageId);
+        gr.orderBy('event_time');
+        gr.query();
+
+        while (gr.next()) {
+            result.push({
+                sys_id: gr.getUniqueValue(),
+                event_id: this._value(gr, 'event_id'),
+                source_element:
+                    this._display(gr, 'source_element'),
+                source_element_sys_id:
+                    this._value(gr, 'source_element'),
+                alarm_type:
+                    this._value(gr, 'alarm_type'),
+                severity:
+                    this._value(gr, 'severity'),
+                event_time:
+                    this._value(gr, 'event_time'),
+                correlation_key:
+                    this._value(gr, 'correlation_key'),
+                state:
+                    this._value(gr, 'state')
+            });
+        }
+
+        return result;
+    },
+
+    // SLA ASSESSMENTS
+
+    _getSLA: function(outageId) {
+        var result = [];
+
+        var gr = new GlideRecordSecure(
+            'x_snc_outageiq_sla_assessment'
+        );
+
+        gr.addQuery('outage', outageId);
+        gr.query();
+
+        while (gr.next()) {
+
+            var projected = this._number(
+                gr, 'projected_duration'
+            );
+
+            var actual = this._number(
+                gr, 'actual_duration'
+            );
+
+            var contractId = this._value(
+                gr, 'contract'
+            );
+
+            var customer = null;
+            var tier = null;
+            var targetHours = null;
+
+            var contract = new GlideRecordSecure(
+                'x_snc_outageiq_sla_contract'
+            );
+
+            if (contractId && contract.get(contractId)) {
+
+                customer = this._display(
+                    contract, 'customer'
+                );
+
+                targetHours = this._number(
+                    contract, 'target_hours'
+                );
+
+                var customerId = this._value(
+                    contract, 'customer'
+                );
+
+                var customerGR = new GlideRecordSecure(
+                    'x_snc_outageiq_enterprise_customer'
+                );
+
+                if (customerId &&
+                    customerGR.get(customerId)) {
+
+                    tier = this._display(
+                        customerGR, 'tier'
+                    );
+                }
+            }
+
+            result.push({
+                sys_id: gr.getUniqueValue(),
+                contract_sys_id: contractId,
+                customer: customer,
+                tier: tier,
+                target_hours: targetHours,
+                projected_duration: projected,
+                actual_duration: actual,
+
+                at_risk: projected === null ?
+                    null : this._boolean(gr, 'at_risk'),
+
+                breach: actual === null ?
+                    null : this._boolean(gr, 'breach'),
+
+                credit_hours:
+                    this._number(gr, 'credit_hours'),
+
+                credit_amount:
+                    this._number(gr, 'credit_amount'),
+
+                calculation_timestamp:
+                    this._value(
+                        gr, 'calculation_timestamp'
+                    )
+            });
+        }
+
+        return result;
+    },
+
+    _slaRisk: function(sla) {
+        if (!sla.length) {
+            return null;
+        }
+
+        var unknown = false;
+
+        for (var i = 0; i < sla.length; i++) {
+
+            if (sla[i].at_risk === true) {
+                return true;
+            }
+
+            if (sla[i].at_risk !== false) {
+                unknown = true;
+            }
+        }
+
+        return unknown ? null : false;
+    },
+
+    // RECOVERY OPTIONS
+
+    _getOptions: function(outageId) {
+        var result = [];
+
+        var gr = new GlideRecordSecure(
+            'x_snc_outageiq_recovery_option'
+        );
+
+        gr.addQuery('outage', outageId);
+        gr.orderByDesc('total_score');
+        gr.query();
+
+        while (gr.next()) {
+            result.push({
+                sys_id: gr.getUniqueValue(),
+
+                option_code:
+                    this._value(gr, 'option_code'),
+
+                option_type:
+                    this._value(gr, 'option_type'),
+
+                feasible:
+                    this._boolean(gr, 'feasible'),
+
+                infeasible_reason:
+                    this._value(gr, 'infeasible_reason'),
+
+                etr_lower:
+                    this._value(gr, 'etr_lower'),
+
+                etr_upper:
+                    this._value(gr, 'etr_upper'),
+
+                business_score:
+                    this._number(gr, 'business_score'),
+
+                restoration_score:
+                    this._number(gr, 'restoration_score'),
+
+                confidence_score:
+                    this._number(gr, 'confidence_score'),
+
+                speed_score:
+                    this._number(gr, 'speed_score'),
+
+                total_score:
+                    this._number(gr, 'total_score'),
+
+                recommendation_state:
+                    this._value(
+                        gr, 'recommendation_state'
+                    ),
+
+                evidence:
+                    this._value(gr, 'evidence'),
+
+                weights_version:
+                    this._value(gr, 'weights_version')
+            });
+        }
+
+        return result;
+    },
+
+    // RECOVERY TASKS
+
+    _getTasks: function(outageId) {
+        var result = [];
+
+        var gr = new GlideRecordSecure(
+            'x_snc_outageiq_recovery_task'
+        );
+
+        gr.addQuery('outage', outageId);
+        gr.orderByDesc('sys_created_on');
+        gr.query();
+
+        while (gr.next()) {
+            result.push({
+                sys_id: gr.getUniqueValue(),
+
+                number:
+                    this._value(gr, 'number'),
+
+                short_description:
+                    this._value(gr, 'short_description'),
+
+                state:
+                    this._display(gr, 'state'),
+
+                active:
+                    this._boolean(gr, 'active'),
+
+                option_sys_id:
+                    this._value(gr, 'option'),
+
+                assignment_group:
+                    this._display(gr, 'assignment_group'),
+
+                assigned_to:
+                    this._display(gr, 'assigned_to'),
+
+                site:
+                    this._display(gr, 'site'),
+
+                required_skill:
+                    this._value(gr, 'required_skill'),
+
+                task_state:
+                    this._value(gr, 'task_state'),
+
+                completed_at:
+                    this._value(gr, 'completed_at'),
+
+                work_notes:
+                    this._journal(gr, 'work_notes')
+            });
+        }
+
+        return result;
+    },
+
+    // BLAST RADIUS
+
+    _getImpact: function(outageId) {
+        try {
+
+            var impact = new BlastRadiusService()
+                .calculate(outageId);
+
+            return impact || {
+                success: false,
+                message: 'Impact unavailable'
+            };
+
+        } catch (e) {
+
+            return {
+                success: false,
+                message: 'Impact calculation unavailable'
+            };
+        }
+    },
+
+    // RULE-BASED AI FALLBACK
+
+    _fallbackSummary: function(data) {
+
+        var parts = [];
+
+        parts.push(
+            'AI-generated analysis is unavailable. ' +
+            'Showing rule-based operational summary.'
+        );
+
+        if (data.incident && data.incident.number) {
+            parts.push(
+                'Incident: ' + data.incident.number + '.'
+            );
+        }
+
+        if (data.priority.value) {
+            parts.push(
+                'Priority: P' + data.priority.value + '.'
+            );
+        }
+
+        if (data.outage.root_element) {
+            parts.push(
+                'Root element: ' +
+                data.outage.root_element + '.'
+            );
+        }
+
+        parts.push(
+            'Correlated alarms: ' +
+            data.correlation.alarm_count + '.'
+        );
+
+        if (data.impact && data.impact.success) {
+
+            parts.push(
+                'Affected sites: ' +
+                data.impact.site_count + '.'
+            );
+
+            parts.push(
+                'Affected cells: ' +
+                data.impact.cell_count + '.'
+            );
+
+            parts.push(
+                'Affected subscribers: ' +
+                data.impact.subscriber_count + '.'
+            );
+
+            parts.push(
+                'Affected enterprise customers: ' +
+                data.impact.customer_count + '.'
+            );
+
+            if (
+                data.impact.critical_service_affected
+                === true
+            ) {
+                parts.push(
+                    'Critical service impact detected.'
+                );
+            }
+
+        } else {
+            parts.push(
+                'Impact calculation unavailable.'
+            );
+        }
+
+        if (!data.etr.available) {
+            parts.push(
+                'Restoration estimate unavailable.'
+            );
+        }
+
+        return parts.join(' ');
+    },
+
+    // SELECTED OUTAGE PAYLOAD
+
+    getWorkspaceData: function(outageId) {
+
+        if (!this._authorized()) {
+            return this._error('Access denied');
+        }
+
+        if (!outageId) {
+            return this._error(
+                'Outage sys_id is required'
+            );
+        }
+
+        var outage = new GlideRecordSecure(
+            'x_snc_outageiq_outage'
+        );
+
+        if (!outage.get(outageId)) {
+            return this._error(
+                'Outage not found or access denied'
+            );
+        }
+
+        var incident = null;
+
+        var incidentId = this._value(
+            outage, 'native_incident'
+        );
+
+        var inc = new GlideRecordSecure('incident');
+
+        if (incidentId && inc.get(incidentId)) {
+            incident = {
+                sys_id: inc.getUniqueValue(),
+
+                number:
+                    this._value(inc, 'number'),
+
+                short_description:
+                    this._value(inc, 'short_description'),
+
+                priority:
+                    this._value(inc, 'priority'),
+
+                state:
+                    this._display(inc, 'state'),
+
+                assignment_group:
+                    this._display(inc, 'assignment_group'),
+
+                assigned_to:
+                    this._display(inc, 'assigned_to')
+            };
+        }
+
+        var impact = this._getImpact(outageId);
+        var events = this._getEvents(outageId);
+        var sla = this._getSLA(outageId);
+        var options = this._getOptions(outageId);
+        var tasks = this._getTasks(outageId);
+
+        var alarmsCleared = this._boolean(
+            outage, 'alarms_cleared'
+        );
+
+        var servicePassed = this._boolean(
+            outage, 'service_test_passed'
+        );
+
+        var summary = this._value(
+            outage, 'ai_summary'
+        );
+
+        var etrPoint = this._value(
+            outage, 'etr_point'
+        );
+
+        var data = {
+
+            success: true,
+
+            outage: {
+                sys_id: outage.getUniqueValue(),
+
+                outage_number:
+                    this._value(outage, 'outage_number') ||
+                    this._value(outage, 'number'),
+
+                root_element:
+                    this._display(outage, 'root_element'),
+
+                root_element_sys_id:
+                    this._value(outage, 'root_element'),
+
+                region:
+                    this._value(outage, 'region'),
+
+                cause:
+                    this._value(outage, 'cause'),
+
+                start_time:
+                    this._value(outage, 'start_time'),
+
+                status:
+                    this._value(outage, 'status'),
+
+                correlation_key:
+                    this._value(outage, 'correlation_key')
+            },
+
+            incident: incident,
+
+            priority: {
+                value:
+                    this._value(outage, 'priority'),
+
+                label:
+                    this._display(outage, 'priority'),
+
+                reasons: this._json(
+                    this._value(
+                        outage, 'priority_reasons'
+                    )
+                )
+            },
+
+            correlation: {
+                alarm_count: events.length,
+                events: events
+            },
+
+            impact: impact,
+
+            sla_assessments: sla,
+
+            ai_analysis: {
+                available: !!summary,
+                ai_generated: !!summary,
+                source: summary ?
+                    'STORED_AI_SUMMARY' : 'RULE_BASED',
+                summary: summary
+            },
+
+            etr: {
+                available: !!etrPoint,
+                point: etrPoint,
+
+                lower:
+                    this._value(outage, 'etr_lower'),
+
+                upper:
+                    this._value(outage, 'etr_upper'),
+
+                confidence:
+                    this._number(outage, 'confidence'),
+
+                evidence_count:
+                    this._number(
+                        outage, 'etr_evidence_count'
+                    ),
+
+                method:
+                    this._value(outage, 'etr_method'),
+
+                calculated_at:
+                    this._value(
+                        outage, 'etr_calculated_at'
+                    )
+            },
+
+            recovery: {
+                options: options,
+
+                selected_option_sys_id:
+                    this._value(outage, 'selected_option'),
+
+                selected_option:
+                    this._display(outage, 'selected_option'),
+
+                score_snapshot: this._json(
+                    this._value(outage, 'score_snapshot')
+                ),
+
+                decision_explanation:
+                    this._value(
+                        outage, 'decision_explanation'
+                    ),
+
+                weights_version:
+                    this._value(outage, 'weights_version')
+            },
+
+            approval: {
+                state:
+                    this._value(outage, 'approval_state'),
+
+                history:
+                    this._journal(outage, 'approval_history')
+            },
+
+            recovery_tasks: tasks,
+
+            customer_care: {
+                status:
+                    this._value(outage, 'care_status')
+            },
+
+            verification: {
+                alarms_cleared: alarmsCleared,
+
+                service_test_passed: servicePassed,
+
+                checks_passed:
+                    alarmsCleared === true &&
+                    servicePassed === true,
+
+                verified_by:
+                    this._display(outage, 'verified_by'),
+
+                verified_at:
+                    this._value(outage, 'verified_at'),
+
+                actual_restore_time:
+                    this._value(
+                        outage, 'actual_restore_time'
+                    )
+            },
+
+            generated_at:
+                new GlideDateTime().getValue()
+        };
+
+        if (!summary) {
+            data.ai_analysis.summary =
+                this._fallbackSummary(data);
+        }
+
+        return data;
+    },
+
+    // NOC INCIDENT QUEUE
+
+    getIncidentQueue: function() {
+
+        if (!this._authorized()) {
+            return this._error('Access denied');
+        }
+
+        var result = [];
+
+        var gr = new GlideRecordSecure(
+            'x_snc_outageiq_outage'
+        );
+
+        gr.addQuery('status', '!=', 'resolved');
+        gr.addNotNullQuery('native_incident');
+        gr.orderBy('priority');
+        gr.orderByDesc('start_time');
+        gr.query();
+
+        while (gr.next()) {
+
+            var outageId = gr.getUniqueValue();
+
+            var sla = this._getSLA(outageId);
+
+            var impact = this._getImpact(outageId);
+
+            result.push({
+
+                outage_sys_id: outageId,
+
+                outage_number:
+                    this._value(gr, 'outage_number') ||
+                    this._value(gr, 'number'),
+
+                incident_sys_id:
+                    this._value(gr, 'native_incident'),
+
+                incident_number:
+                    this._display(gr, 'native_incident'),
+
+                priority:
+                    this._value(gr, 'priority'),
+
+                priority_reasons: this._json(
+                    this._value(gr, 'priority_reasons')
+                ),
+
+                root_element:
+                    this._display(gr, 'root_element'),
+
+                status:
+                    this._value(gr, 'status'),
+
+                start_time:
+                    this._value(gr, 'start_time'),
+
+                sla_at_risk:
+                    this._slaRisk(sla),
+
+                impact_available:
+                    impact.success === true,
+
+                site_count: impact.success ?
+                    impact.site_count : null,
+
+                cell_count: impact.success ?
+                    impact.cell_count : null,
+
+                subscriber_count: impact.success ?
+                    impact.subscriber_count : null,
+
+                customer_count: impact.success ?
+                    impact.customer_count : null,
+
+                critical_service_affected:
+                    impact.success ?
+                    impact.critical_service_affected :
+                    null
+            });
+        }
+
+        return {
+            success: true,
+            total: result.length,
+            incidents: result
+        };
+    },
+
+    // HISTORICAL MTTR
+
+    _getHistoricalMTTR: function() {
+
+        var history = new GlideRecordSecure(
+            'x_snc_outageiq_outage'
+        );
+
+        history.addQuery('status', 'resolved');
+
+        history.addQuery(
+            'outage_number',
+            'STARTSWITH',
+            'HIST-OUT-'
+        );
+
+        history.query();
+
+        var count = 0;
+        var invalid = 0;
+        var totalMinutes = 0;
+
+        while (history.next()) {
+
+            var startValue = this._value(
+                history, 'start_time'
+            );
+
+            var endValue = this._value(
+                history, 'actual_restore_time'
+            );
+
+            if (!startValue || !endValue) {
+                invalid++;
+                continue;
+            }
+
+            var start = new GlideDateTime(startValue);
+            var end = new GlideDateTime(endValue);
+
+            var duration =
+                (end.getNumericValue() -
+                start.getNumericValue()) / 60000;
+
+            if (!isFinite(duration) || duration <= 0) {
+                invalid++;
+                continue;
+            }
+
+            totalMinutes += duration;
+            count++;
+        }
+
+        return {
+            available: count > 0,
+
+            population: 'SEEDED_HISTORICAL_OUTAGES',
+
+            historical_outage_count: count,
+
+            invalid_record_count: invalid,
+
+            total_restoration_minutes:
+                totalMinutes,
+
+            mttr_minutes: count > 0 ?
+                Math.round(
+                    totalMinutes / count * 100
+                ) / 100 : null,
+
+            mttr_hours: count > 0 ?
+                Math.round(
+                    totalMinutes / count / 60 * 100
+                ) / 100 : null
+        };
+    },
+
+    // DASHBOARD KPIs
+
+    getDashboardKPIs: function() {
+
+        if (!this._authorized()) {
+            return this._error('Access denied');
+        }
+
+        var queue = this.getIncidentQueue();
+
+        if (!queue.success) {
+            return queue;
+        }
+
+        var p1 = 0;
+        var p2 = 0;
+        var p3 = 0;
+        var unknownPriority = 0;
+        var slaAtRisk = 0;
+        var unknownSLA = 0;
+
+        for (var i = 0; i < queue.incidents.length; i++) {
+
+            var item = queue.incidents[i];
+
+            if (item.priority === '1') {
+                p1++;
+            } else if (item.priority === '2') {
+                p2++;
+            } else if (item.priority === '3') {
+                p3++;
+            } else {
+                unknownPriority++;
+            }
+
+            if (item.sla_at_risk === true) {
+                slaAtRisk++;
+            } else if (item.sla_at_risk !== false) {
+                unknownSLA++;
+            }
+        }
+
+        return {
+            success: true,
+
+            active_outages: queue.total,
+
+            p1_count: p1,
+
+            p2_count: p2,
+
+            p3_count: p3,
+
+            unknown_priority_count:
+                unknownPriority,
+
+            sla_at_risk_outage_count:
+                slaAtRisk,
+
+            unknown_sla_outage_count:
+                unknownSLA,
+
+            historical_mttr:
+                this._getHistoricalMTTR(),
+
+            generated_at:
+                new GlideDateTime().getValue()
+        };
+    },
+
+    type: 'OutageWorkspaceDataService'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 12:23:57</sys_created_on>
+        <sys_id>42c04946998d13107f44b2826da126a0</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>OutageWorkspaceDataService</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_script_include_42c04946998d13107f44b2826da126a0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 13:02:09</sys_updated_on>
+    </sys_script_include>
+</record_update>

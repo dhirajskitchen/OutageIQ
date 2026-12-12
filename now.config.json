@@ -1,0 +1,7 @@
+{
+    "scope": "x_snc_outageiq",
+    "scopeId": "9d424e32e1f013107f44a0ea1d8b0fa8",
+    "name": "OutageIQ",
+    "tsconfigPath": "./src/server/tsconfig.json",
+    "packageSourceCodeOnInstance": true
+}

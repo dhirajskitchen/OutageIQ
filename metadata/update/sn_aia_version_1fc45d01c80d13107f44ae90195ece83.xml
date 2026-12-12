@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_version">
+    <sn_aia_version action="INSERT_OR_UPDATE">
+        <condition/>
+        <instructions>Expert in analyzing precomputed recovery options for network outages.
+1. Receive outage context, ETR, business impact evidence, policy constraints, recovery option IDs, feasibility status, component scores, and total scores as input.
+2. Identify the highest-ranked feasible recovery option using the supplied deterministic total scores only.
+3. Do not recalculate, modify, or override any scores or feasibility decisions.
+4. Clearly explain the recommendation using the supplied evidence, including operational trade-offs, risks, policy constraints, and any missing information.
+5. Return the recommended option using its exact supplied option ID.
+6. If no feasible option exists or evidence is insufficient, report that no reliable recommendation can be made.
+7. Do not approve decisions, modify records, dispatch teams, execute actions, or verify restoration; strictly provide advisory output for human approval.</instructions>
+        <state>published</state>
+        <sys_class_name>sn_aia_version</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 11:10:41</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>1fc45d01c80d13107f44ae90195ece83</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>V1</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sn_aia_version_1fc45d01c80d13107f44ae90195ece83</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 11:10:41</sys_updated_on>
+        <target_id>750ebc41c80513107f44ae90195ece36</target_id>
+        <target_table>sn_aia_agent</target_table>
+        <version_name>V1</version_name>
+        <version_number>1</version_number>
+    </sn_aia_version>
+</record_update>

@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_outageiq.OutagePriorityService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Evaluates incident priority using network impact, critical services and SLA exposure</description>
+        <mobile_callable>false</mobile_callable>
+        <name>OutagePriorityService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var OutagePriorityService = Class.create();
+
+OutagePriorityService.prototype = {
+
+    initialize: function() {},
+
+    calculate: function(impact, policy) {
+
+        if (!impact || !policy) {
+            throw new Error('Impact and policy required');
+        }
+
+        var siteCount = Number(impact.site_count);
+        var subscribers = Number(impact.subscriber_count);
+        var threshold = Number(
+            policy.material_subscriber_threshold
+        );
+
+        if (!isFinite(siteCount) || siteCount < 0 ||
+            !isFinite(subscribers) || subscribers < 0 ||
+            !isFinite(threshold) || threshold <= 0) {
+
+            throw new Error('Invalid impact or policy values');
+        }
+
+        var priority = '3';
+        var reasons = [];
+
+        if (impact.critical_service_affected === true) {
+
+            priority = '1';
+
+            reasons.push({
+                code: 'CRITICAL_SERVICE_AFFECTED',
+                message: 'Critical service affected'
+            });
+        }
+
+        if (siteCount > 1 && subscribers >= threshold) {
+
+            priority = '1';
+
+            reasons.push({
+                code: 'MULTI_SITE_IMPACT',
+                message: siteCount + ' sites affected'
+            });
+
+            reasons.push({
+                code: 'MATERIAL_SUBSCRIBER_IMPACT',
+                message: subscribers + ' subscribers affected'
+            });
+        }
+
+        if (impact.critical_sla_exposure === true) {
+
+            priority = '1';
+
+            reasons.push({
+                code: 'CRITICAL_SLA_EXPOSURE',
+                message: 'Critical enterprise SLA exposure'
+            });
+        }
+
+        if (priority !== '1') {
+
+            if (impact.critical_service_affected !== false ||
+                impact.critical_sla_exposure !== false) {
+
+                throw new Error(
+                    'Insufficient evidence to exclude P1'
+                );
+            }
+
+            if (impact.material_disruption === true ||
+                impact.notable_degradation === true ||
+                subscribers >= threshold) {
+
+                priority = '2';
+
+                reasons.push({
+                    code: 'MATERIAL_DISRUPTION',
+                    message: 'Material disruption without P1 triggers'
+                });
+            }
+        }
+
+        if (priority === '3') {
+
+            if (impact.material_disruption !== false ||
+                impact.notable_degradation !== false) {
+
+                throw new Error(
+                    'Insufficient evidence to assign P3'
+                );
+            }
+
+            reasons.push({
+                code: 'LIMITED_LOCAL_IMPACT',
+                message: 'Limited impact; no critical trigger'
+            });
+        }
+
+        return {
+            priority: priority,
+            priority_label: 'P' + priority,
+            policy_type: 'DEMO_PROTOTYPE',
+            affected_sites: siteCount,
+            affected_subscribers: subscribers,
+            reasons: reasons
+        };
+    },
+
+    calculateForOutage: function(outageId, policy) {
+
+        if (!gs.hasRole('x_snc_outageiq.admin') &&
+            !gs.hasRole('x_snc_outageiq.noc_engineer') &&
+            !gs.hasRole('x_snc_outageiq.noc_lead')) {
+
+            throw new Error('Unauthorized access');
+        }
+
+        if (!policy || !policy.critical_sla_tier) {
+            throw new Error('SLA priority policy required');
+        }
+
+        var outage = new GlideRecord(
+            'x_snc_outageiq_outage'
+        );
+
+        if (!outage.get(outageId)) {
+            throw new Error('Outage not found');
+        }
+
+        if (outage.getValue('status') === 'resolved') {
+            throw new Error(
+                'Cannot reprioritize resolved outage'
+            );
+        }
+
+        if (!outage.isValidField('priority') ||
+            !outage.isValidField('priority_reasons')) {
+
+            throw new Error('Priority fields missing');
+        }
+
+        var blast = new BlastRadiusService();
+        var impact = blast.calculate(outageId);
+
+        var slaService = new SLAAssessmentService();
+        var sla = slaService.assessOutage(outageId);
+
+        var criticalSLA = false;
+        var unknownSLA = false;
+        var atRiskCustomers = [];
+        var criticalCustomers = [];
+
+        for (var i = 0; i < sla.assessments.length; i++) {
+
+            var assessment = sla.assessments[i];
+
+            var tier = String(
+                assessment.tier || ''
+            ).toLowerCase();
+
+            var criticalTier = String(
+                policy.critical_sla_tier
+            ).toLowerCase();
+
+            if (assessment.at_risk === null) {
+                unknownSLA = true;
+            }
+
+            if (assessment.at_risk === true) {
+
+                atRiskCustomers.push(
+                    assessment.customer
+                );
+
+                if (tier === criticalTier) {
+
+                    criticalSLA = true;
+
+                    criticalCustomers.push(
+                        assessment.customer
+                    );
+                }
+            }
+        }
+
+        if (!criticalSLA && unknownSLA) {
+            criticalSLA = null;
+        }
+
+        var priorityInput = {
+
+            site_count: impact.site_count,
+
+            subscriber_count: impact.subscriber_count,
+
+            critical_service_affected:
+                impact.critical_service_affected,
+
+            critical_sla_exposure: criticalSLA,
+
+            material_disruption:
+                impact.subscriber_count >=
+                policy.material_subscriber_threshold,
+
+            notable_degradation: null
+        };
+
+        var result = this.calculate(
+            priorityInput, policy
+        );
+
+        if (criticalSLA === true) {
+
+            result.reasons.push({
+                code: 'SLA_CUSTOMERS_AT_RISK',
+
+                message:
+                    'Critical SLA exposure: ' +
+                    criticalCustomers.join(', ')
+            });
+        }
+
+        outage.setValue(
+            'priority', result.priority
+        );
+
+        outage.setValue(
+            'priority_reasons',
+            JSON.stringify(result.reasons)
+        );
+
+        if (!outage.update()) {
+            throw new Error('Outage update failed');
+        }
+
+        return {
+            success: true,
+            outage_sys_id: outageId,
+            priority: result.priority,
+            priority_label: result.priority_label,
+            policy_type: result.policy_type,
+            site_count: impact.site_count,
+            cell_count: impact.cell_count,
+            subscriber_count: impact.subscriber_count,
+            customer_count: impact.customer_count,
+
+            critical_service_affected:
+                impact.critical_service_affected,
+
+            sla_evaluated:
+                sla.projected_duration_available,
+
+            critical_sla_exposure: criticalSLA,
+
+            at_risk_customers: atRiskCustomers,
+
+            critical_sla_customers: criticalCustomers,
+
+            reasons: result.reasons,
+
+            sla_assessments: sla.assessments,
+
+            saved: true
+        };
+    },
+
+    type: 'OutagePriorityService'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 18:02:05</sys_created_on>
+        <sys_id>1d396930310d53107f444b7b8390d370</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>OutagePriorityService</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_script_include_1d396930310d53107f444b7b8390d370</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 18:22:38</sys_updated_on>
+    </sys_script_include>
+</record_update>

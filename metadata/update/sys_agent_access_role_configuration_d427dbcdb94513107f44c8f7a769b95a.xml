@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_agent_access_role_configuration">
+    <sys_agent_access_role_configuration action="INSERT_OR_UPDATE">
+        <action>limit_to_roles</action>
+        <agent>750ebc41c80513107f44ae90195ece36</agent>
+        <agent_table>sn_aia_agent</agent_table>
+        <allow_all_session_roles>false</allow_all_session_roles>
+        <description/>
+        <name>750ebc41c80513107f44ae90195ece36</name>
+        <role_list/>
+        <sys_class_name>sys_agent_access_role_configuration</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 20:40:05</sys_created_on>
+        <sys_id>d427dbcdb94513107f44c8f7a769b95a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>750ebc41c80513107f44ae90195ece36</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_agent_access_role_configuration_d427dbcdb94513107f44c8f7a769b95a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 20:40:05</sys_updated_on>
+    </sys_agent_access_role_configuration>
+</record_update>

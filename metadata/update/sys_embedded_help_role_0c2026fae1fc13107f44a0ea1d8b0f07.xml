@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>1000</order>
+        <role display_value="x_snc_outageiq.noc_lead" name="x_snc_outageiq.noc_lead">291022fae1fc13107f44a0ea1d8b0fa6</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-30 16:53:25</sys_created_on>
+        <sys_id>0c2026fae1fc13107f44a0ea1d8b0f07</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>291022fae1fc13107f44a0ea1d8b0fa6</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_embedded_help_role_0c2026fae1fc13107f44a0ea1d8b0f07</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-30 16:53:25</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>

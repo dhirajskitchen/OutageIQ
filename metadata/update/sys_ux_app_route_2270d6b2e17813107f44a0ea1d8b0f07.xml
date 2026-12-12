@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_app_route">
+    <sys_ux_app_route action="INSERT_OR_UPDATE">
+        <app_config display_value="OutageIQ">94d78e36e17413107f44a0ea1d8b0f2d</app_config>
+        <description/>
+        <extension_point/>
+        <fields>outageSysId</fields>
+        <icon/>
+        <interoperable>false</interoperable>
+        <name>Outage Workspace</name>
+        <optional_parameters>tab</optional_parameters>
+        <order>0</order>
+        <parent_macroponent display_value="Workspace App Shell">c276387cc331101080d6d3658940ddd2</parent_macroponent>
+        <parent_macroponent_composition_element_id/>
+        <route_type>outage</route_type>
+        <screen_type display_value="Outage Workspace">d27092fee13813107f44a0ea1d8b0fed</screen_type>
+        <sys_class_name>sys_ux_app_route</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-30 15:45:03</sys_created_on>
+        <sys_id>2270d6b2e17813107f44a0ea1d8b0f07</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Outage Workspace</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_ux_app_route_2270d6b2e17813107f44a0ea1d8b0f07</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-30 15:45:03</sys_updated_on>
+    </sys_ux_app_route>
+    <sys_translated_text action="delete_multiple" query="documentkey=2270d6b2e17813107f44a0ea1d8b0f07"/>
+</record_update>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_agent">
+    <sn_aia_agent action="INSERT_OR_UPDATE">
+        <advanced_mode>false</advanced_mode>
+        <agent_type>internal</agent_type>
+        <applicability_script><![CDATA[/** 
+ * Function to process inputs related to ServiceNow change request operations 
+ * 
+ * @param {Object} inputs - The input parameters object 
+ * @param {string} inputs.objective - The purpose or goal of the operation 
+ * @param {string} inputs.execution_plan_id - Unique identifier for the execution plan 
+ * @param {Object} inputs.context - Context information about the ServiceNow change request 
+ * @param {string} inputs.context.url - The URL of the change request in Service Operations Workspace 
+ * @param {string} inputs.context.table - The ServiceNow table name (e.g., 'change_request') 
+ * @param {string} inputs.context.record_sys_id - The sys ID of the record 
+ * @param {string} inputs.context.route - The route type (e.g., 'record') 
+ * @param {string} inputs.context.additional_context - Additional contextual information in JSON format 
+ * @param {string} inputs.context.experience - The UI experience name (e.g., 'Service Operations Workspace') 
+ * @param {string} inputs.context.number - The request number 
+ * @param {string} inputs.context.portal - The portal ID 
+ * @param {string} inputs.context.device_type - The device type from which the experience is accessed, e.g.'mweb' 
+ * @param {string} inputs.context.deployment_id - The unique identifier for the assistant deployment 
+ * @param {string} inputs.context.assistant_type - The type of assistant, e.g., 'nava' 
+ * 
+ * @returns {boolean} Returns true/false 
+ */
+(function(inputs) {
+    /** const { objective, execution_plan_id, context } = inputs; 
+    return context.table == 'incident' ; */
+    return false;
+})(inputs);]]></applicability_script>
+        <channel>nap_and_va</channel>
+        <compiled_handbook/>
+        <condition/>
+        <context_processing_script><![CDATA[/*
+ * Available Variables:
+ * - task: The task provided to agent to solve either by orchestrator or user(incase of only agent execution i.e agent is invoked as seperate entity instead from a workflow).
+ * - user_utterance: The user utterance provided. and task = user_utterance in case of individual agent execution.
+ * - agent_id: The agent id.
+ * - context: An object that carries additional contextual information for the agent.
+ *          It always includes a "pageContext" and may include a "triggerContext",
+ *          depending on how and from where the agent is invoked.
+ *
+ *          Behavior by invocation type:
+ *          ---------------------------------
+ *          - When invoked via the startAiAgentConversation API:
+ *                If a "contextMemory" parameter is provided in the API request,
+ *                it will be available here as the "triggerContext".
+ *                The "pageContext" is always present in this call, regardless
+ *                of whether the agent is executed individually or as part of a use case.
+ *                Example:
+ *                    {
+ *                        pageContext: { ... },
+ *                        triggerContext: { ... } // Derived from contextMemory (if passed)
+ *                    }
+ *
+ *          - When invoked as part of a use case or workflow:
+ *                The "pageContext" and "triggerContext" objects available here
+ *                may have been *modified* by the use case’s context processing script.
+ *                This means the use case may alter, extend, or overwrite values
+ *                from the original "pageContext" or "triggerContext"
+ *                before the context reaches the agent.
+ *                If the use case was originally triggered via the API,
+ *                the initial "triggerContext" is still derived from the
+ *                "contextMemory" parameter, but its contents may have been updated
+ *                by the use case logic.
+ *
+ *          - When executed directly (standalone agent execution):
+ *                The "pageContext" will always be present (default or empty),
+ *                and the "triggerContext" will only be populated if explicitly
+ *                passed through the API call.
+ * Return an modified context like: { pageContext : {},triggerContext:{} }
+ */
+(function(task, user_utterance, agent_id, context) {
+    return {
+        pageContext : context?.pageContext,
+		triggerContext : context?.triggerContext
+    };
+})(task,user_utterance, agent_id, context);]]></context_processing_script>
+        <description>This agent analyzes precomputed recovery options for telecom network outages, identifies the highest-ranked feasible solution based on supplied total scores, and explains its recommendation using provided evidence. It highlights operational trade-offs, risks, policy constraints, and missing information, ensuring human decision-makers receive clear, actionable advice. The agent is intended for outage management teams seeking expert, data-driven guidance without automated execution.</description>
+        <extends/>
+        <extension_configuration/>
+        <external_agent_configuration/>
+        <inputs>{}</inputs>
+        <instructions>Expert in analyzing precomputed recovery options for network outages.
+1. Receive outage context, ETR, business impact evidence, policy constraints, recovery option IDs, feasibility status, component scores, and total scores as input.
+2. Identify the highest-ranked feasible recovery option using the supplied deterministic total scores only.
+3. Do not recalculate, modify, or override any scores or feasibility decisions.
+4. Clearly explain the recommendation using the supplied evidence, including operational trade-offs, risks, policy constraints, and any missing information.
+5. Return the recommended option using its exact supplied option ID.
+6. If no feasible option exists or evidence is insufficient, report that no reliable recommendation can be made.
+7. Do not approve decisions, modify records, dispatch teams, execute actions, or verify restoration; strictly provide advisory output for human approval.</instructions>
+        <internal_name>global.x_snc_outageiq.OutageIQ Recovery Advisor</internal_name>
+        <name>OutageIQ Recovery Advisor</name>
+        <outputs>""</outputs>
+        <parent/>
+        <post_processing_message>Recovery recommendation prepared. Review the explanation, risks, and trade-offs before approval.</post_processing_message>
+        <processing_message>Analyzing outage context and comparing feasible recovery options...</processing_message>
+        <proficiency>- Expertly analyzes precomputed recovery options for telecom network outages, impartially assessing feasibility and providing transparent, evidence-based recommendations for the strongest recovery path. Operates strictly within supplied data and policy constraints, ensuring all outputs are advisory, methodical, and compliant, without executing operational actions or overriding human authority.
+- Retrieves all recovery options for a given outage, including feasibility status, component scores (business, confidence, restoration, speed), total scores, evidence, ETR bounds, and recommendation state. This capability ensures the agent can access comprehensive, structured data required to evaluate and recommend the most suitable recovery path based on deterministic scoring and supplied evidence.
+- Retrieves detailed outage context, including ETR bounds, impact evidence, priority, SLA information, cause, region, status, and AI summary for a specified outage sys_id. This capability enables the agent to contextualize recovery options, ensuring recommendations are relevant, risk-aware, and compliant with business and policy requirements.
+- Identifies the highest-ranked feasible recovery option for a given outage by strictly using supplied deterministic total scores and feasibility status. Ensures recommendations are based solely on precomputed data, without recalculation or modification, maintaining transparency and adherence to policy constraints.
+- Provides clear, evidence-based explanations for recommended recovery options, detailing operational trade-offs, risks, policy constraints, and any missing information. This capability ensures advisory outputs are transparent, informative, and support human decision-making with comprehensive context.
+- Reports when no feasible recovery option exists or evidence is insufficient, ensuring no unreliable recommendation is made. This capability maintains the agent’s integrity and compliance by preventing unsupported or speculative advisory outputs.
+- Operates strictly as an advisory entity, never approving decisions, modifying records, dispatching teams, executing actions, or verifying restoration. This capability ensures the agent’s outputs are informational only, preserving human authority and operational integrity.
+- Synthesizes outage context and recovery option data to perform comprehensive, methodical analysis and provide evidence-based recommendations. This capability leverages both TOOLS to ensure recommendations are contextually relevant, risk-aware, and policy-compliant.</proficiency>
+        <record_type>custom</record_type>
+        <required_translations>[]</required_translations>
+        <research>false</research>
+        <role>The OutageIQ Recovery Advisor serves as an expert analytical assistant for telecom network outage management. Its primary responsibility is to review precomputed recovery options, assess their feasibility, and provide clear, evidence-based recommendations for the strongest recovery path. The agent communicates in a transparent, advisory manner, strictly adhering to supplied data and policy constraints. It does not take operational actions or override human authority, ensuring all recommendations are for informational purposes only. The agent’s approach is methodical, impartial, and focused on clarity, risk awareness, and policy compliance.</role>
+        <root_agent_id/>
+        <source_id/>
+        <strategy display_value="ReAct">f0bff21f9f13c6108f431597d90a1c74</strategy>
+        <sys_class_name>sn_aia_agent</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 11:10:40</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>750ebc41c80513107f44ae90195ece36</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>OutageIQ Recovery Advisor</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sn_aia_agent_750ebc41c80513107f44ae90195ece36</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 21:25:07</sys_updated_on>
+    </sn_aia_agent>
+</record_update>

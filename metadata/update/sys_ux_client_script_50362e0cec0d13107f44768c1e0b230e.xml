@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Outage Workspace default">ae70d6b2e17813107f44a0ea1d8b0f0b</macroponent>
+        <name>buildAnalysisView</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function handler({ api }) {
+  const STALE_MIN = 30;  // placeholder, agree with Akshaya
+  const LOW_CONF = 50;   // placeholder, agree with Akshaya
+  const dr = api.data.outage_record || {};
+  const items = (dr.result && dr.result.items) || dr.items || (dr.output && dr.output.items) || [];
+  if (!items.length) {
+    api.setState('analysis_view', { status: 'Outage not found, or you do not have access.', ai_body: '', etr_body: '' });
+    return;
+  }
+  const field = n => items.find(i => i.label === n) || {};
+  const raw = n => { const v = field(n).id; return (v === null || v === undefined) ? '' : String(v); };
+  const disp = n => raw(n) ? String(field(n).value || raw(n)) : '';
+  const text = v => {
+    if (v === null || v === undefined || v === '') return '';
+    if (typeof v === 'object') return v.detail || v.label || v.text || JSON.stringify(v);
+    return String(v);
+  };
+  const list = v => {
+    const a = (Array.isArray(v) ? v : [v]).map(text).filter(Boolean);
+    return a.length ? a.map(x => '• ' + x).join('\n') : 'Not provided';
+  };
+  const conf = v => {
+    if (v === '' || v === null || v === undefined || isNaN(Number(v))) return 'Not provided';
+    return Number(v) + ' / 100' + (Number(v) < LOW_CONF ? '  ⚠ Low confidence' : '');
+  };
+
+  let aiBody = 'Not yet analysed.';
+  if (raw('ai_summary')) {
+    let ai = null;
+    try { ai = JSON.parse(raw('ai_summary')); } catch (e) { ai = null; }
+    if (!ai || typeof ai !== 'object' || !ai.summary) {
+      aiBody = 'AI summary unavailable: the stored response is not in the expected format.';
+    } else {
+      aiBody = [
+        ai.is_fallback ? '⚠ Fallback summary (AI unavailable)\n' : '',
+        'Summary\n' + text(ai.summary),
+        '\nCause hypothesis\n' + (text(ai.cause_hypothesis) || 'Not provided'),
+        '\nEvidence\n' + list(ai.evidence_items),
+        '\nBusiness impact\n' + list(ai.business_impact),
+        '\nSLA concerns\n' + list(ai.SLA_concerns),
+        '\nMissing evidence\n' + list(ai.missing_evidence),
+        '\nConfidence: ' + conf(ai.confidence)
+      ].filter(Boolean).join('\n');
+    }
+  }
+
+  let etrBody = 'Not yet estimated.';
+  if (raw('etr_point')) {
+    const calc = Date.parse(raw('etr_calculated_at').replace(' ', 'T') + 'Z');
+    const stale = !isNaN(calc) && (Date.now() - calc) > STALE_MIN * 60000;
+    const range = (disp('etr_lower') && disp('etr_upper'))
+      ? disp('etr_lower') + '  to  ' + disp('etr_upper') : 'Not provided';
+    etrBody = [
+      stale ? '⚠ Stale estimate (older than ' + STALE_MIN + ' min)\n' : '',
+      'Estimated restoration: ' + disp('etr_point'),
+      'Range: ' + range,
+      'Confidence: ' + conf(raw('confidence')),
+      'Comparable outages: ' + (raw('etr_evidence_count') || 'Not provided'),
+      'Method: ' + (disp('etr_method') || 'Not provided'),
+      'Blockers: Not provided',
+      'Calculated at: ' + (disp('etr_calculated_at') || 'Not provided')
+    ].filter(Boolean).join('\n');
+  }
+
+  api.setState('analysis_view', { status: '', ai_body: aiBody, etr_body: etrBody });
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 14:40:13</sys_created_on>
+        <sys_id>50362e0cec0d13107f44768c1e0b230e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>buildAnalysisView</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_ux_client_script_50362e0cec0d13107f44768c1e0b230e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 14:40:13</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

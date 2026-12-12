@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="3310fa72e1b053107f44a0ea1d8b0fed" label="Network Element" max_length="40" name="x_snc_outageiq_network_element" type="collection">
+        <element choice="1" label="Element Type" max_length="40" name="element_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Fibre Span" sequence="300" value="fibre_span"/>
+                <element inactive_on_update="false" label="gNodeB" sequence="500" value="gnodeb"/>
+                <element inactive_on_update="false" label="Router" sequence="100" value="router"/>
+                <element inactive_on_update="false" label="eNodeB" sequence="400" value="enodeb"/>
+                <element inactive_on_update="false" label="Aggregation Node" sequence="200" value="aggregation_node"/>
+            </choice>
+        </element>
+        <element label="Element ID" max_length="40" name="element_id" type="string"/>
+        <element label="Site" max_length="32" name="site" reference="x_snc_outageiq_site" type="reference"/>
+        <element label="Name" max_length="100" name="name" type="string"/>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Degraded" sequence="200" value="degraded"/>
+                <element inactive_on_update="false" label="Down" sequence="300" value="down"/>
+                <element inactive_on_update="false" label="Operational" sequence="100" value="operational"/>
+            </choice>
+        </element>
+        <element label="Upstream Element" max_length="32" name="upstream_element" reference="x_snc_outageiq_network_element" type="reference"/>
+        <index name="index">
+            <element name="upstream_element"/>
+        </index>
+        <index name="index2">
+            <element name="site"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="dd736a4798b053107f4421e50949811d" label="SLA Assessment" max_length="40" name="x_snc_outageiq_sla_assessment" type="collection">
+        <element label="Breach" max_length="40" name="breach" type="boolean"/>
+        <element label="Projected Duration" max_length="20" name="projected_duration" type="decimal"/>
+        <element label="Contract" max_length="32" name="contract" reference="x_snc_outageiq_sla_contract" type="reference"/>
+        <element label="At Risk" max_length="40" name="at_risk" type="boolean"/>
+        <element label="Credit Amount" max_length="20" name="credit_amount" type="decimal"/>
+        <element label="Actual Duration" max_length="20" name="actual_duration" type="decimal"/>
+        <element label="Outage" max_length="32" name="outage" reference="x_snc_outageiq_outage" type="reference"/>
+        <element label="Calculation Timestamp" max_length="40" name="calculation_timestamp" type="glide_date_time"/>
+        <element label="Credit Hours" max_length="20" name="credit_hours" type="decimal"/>
+        <index name="index">
+            <element name="contract"/>
+        </index>
+        <index name="index2">
+            <element name="outage"/>
+        </index>
+    </element>
+</database>

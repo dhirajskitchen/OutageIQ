@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_wdf_external_connection_mapping">
+    <sys_wdf_external_connection_mapping action="INSERT_OR_UPDATE">
+        <asset_id>aefc2f1bb43053107f449de23d7c6d5e</asset_id>
+        <connection_name>AutoGen-x_snc_outageiq_dhiraj_claude-1796211969245-OAuthProviderAlias</connection_name>
+        <connection_type>outbound</connection_type>
+        <connector_type>7bf7f2123decf210f87762d639ed247b</connector_type>
+        <external_system/>
+        <sys_class_name>sys_wdf_external_connection_mapping</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 11:46:09</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>22fc2f1bb43053107f449de23d7c6d7a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AutoGen-x_snc_outageiq_dhiraj_claude-1796211969245-OAuthProviderAlias</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_wdf_external_connection_mapping_22fc2f1bb43053107f449de23d7c6d7a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 11:46:09</sys_updated_on>
+        <table_name>sys_alias</table_name>
+    </sys_wdf_external_connection_mapping>
+</record_update>

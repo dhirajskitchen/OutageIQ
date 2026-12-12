@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_agent_access_role_mapping">
+    <sys_agent_access_role_mapping action="INSERT_OR_UPDATE">
+        <agent_access_config display_value="f28cb691d4c913107f44cd21a3d17243">fff07d71e90153107f44fd2868ed81e2</agent_access_config>
+        <role display_value="">public</role>
+        <sys_class_name>sys_agent_access_role_mapping</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 21:09:18</sys_created_on>
+        <sys_id>c001bd71e90153107f44fd2868ed81af</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>f28cb691d4c913107f44cd21a3d17243.</sys_name>
+        <sys_package display_value="OutageIQ" source="x_snc_outageiq">9d424e32e1f013107f44a0ea1d8b0fa8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OutageIQ">9d424e32e1f013107f44a0ea1d8b0fa8</sys_scope>
+        <sys_update_name>sys_agent_access_role_mapping_c001bd71e90153107f44fd2868ed81af</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 21:09:18</sys_updated_on>
+    </sys_agent_access_role_mapping>
+</record_update>
